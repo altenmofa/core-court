@@ -1,5 +1,5 @@
 // Core Court: Offline-Speicher. Die Seite kommt zuerst aus dem Netz, ohne Netz aus dem Speicher.
-const CACHE = "corecourt-v5";
+const CACHE = "corecourt-v6";
 const SHELL = ["./", "./index.html", "./manifest.json", "./firebase-config.js", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 const MERKEN = ["fonts.googleapis.com", "fonts.gstatic.com", "www.gstatic.com"];
 

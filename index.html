@@ -30,7 +30,7 @@ svg.fig{display:block;width:100%;height:auto}.ico{width:34px;height:34px;flex:no
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style>#hero,#rTop{padding-top:max(20px,calc(env(safe-area-inset-top) + 8px))}</style>
+<style>/* Abstand zur iPhone-Statusleiste, dazu ein deckender Streifen, damit beim Scrollen nichts unter der Uhr verschwimmt */html #hero,html #rTop{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0d4a57;z-index:8}html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 16px);background:#0d4a57}</style>
 </head>
 <body>
 <style>
@@ -58,10 +58,10 @@ svg.fig{display:block;width:100%;height:auto}.ico{width:34px;height:34px;flex:no
 </div></header>
 
 <style>
-.gear{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:14px}
-.gear button{display:flex;align-items:center;gap:10px;padding:10px 12px;text-align:left;background:var(--tint);font-size:15px;border:2px solid transparent}
+.gear .ico{width:28px;height:28px}.gear{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.gear button{display:flex;align-items:center;gap:8px;padding:12px 10px;min-height:60px;text-align:left;background:var(--tint);font-size:15px;border:2px solid transparent}
 .gear [aria-pressed=true]{border-color:var(--wall);background:var(--wall);color:#fff}.gear [aria-pressed=false] .ico{opacity:.45}
-.pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pre button{background:var(--tint);padding:0 16px}.pre [aria-pressed=true]{background:var(--clay);color:#fff}
+.pre{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.pre button{background:var(--tint);padding:0 16px;min-height:48px}.pre [aria-pressed=true]{background:var(--clay);color:#fff}
 .pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px;margin:18px 0 30px}
 .pick button{background:var(--tint);padding:0;text-align:left;overflow:hidden;display:grid;grid-template-columns:118px 1fr;align-items:stretch}
 .pick svg{height:100%;min-height:92px}.pick div{padding:12px 14px;align-self:center}
@@ -71,7 +71,7 @@ svg.fig{display:block;width:100%;height:auto}.ico{width:34px;height:34px;flex:no
 .ex{display:grid;grid-template-columns:128px 1fr;gap:4px 14px;padding:16px 0;border-top:1px solid var(--line);align-items:center}
 .ex>svg{border-radius:12px;grid-row:span 2;aspect-ratio:216/132}
 .ex p{font-size:15px;color:var(--soft);line-height:1.4}
-.step{display:flex;align-items:center;gap:6px;grid-column:1/-1}.step button{background:var(--tint);padding:0 14px;font-size:15px}.step span{flex:1;font-size:15px}
+.step{display:flex;align-items:center;gap:10px;grid-column:1/-1}.step button{background:var(--tint);padding:0 16px;font-size:15px;min-height:48px}.step span{flex:1;font-size:15px}
 .mini{list-style:none;margin:8px 0 22px;padding:0}.mini li{padding:8px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}.mini span{color:var(--soft);white-space:nowrap}
 </style>
 <main>
@@ -151,27 +151,27 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 <div class="over" id="tm" role="dialog" aria-label="Core-Test" hidden><div class="row"><button id="tX">Abbrechen</button></div><div class="pic"><svg class="fig" id="tFig" aria-hidden="true"></svg></div><div><h2 id="tN"></h2><p id="tQ" style="margin-top:6px"></p><div class="num" id="tT" aria-live="off">0</div><p id="tI" aria-live="polite" style="min-height:3em"></p></div><button class="go" id="tGo"></button></div>
 
 <style>
-.over{position:fixed;inset:0;background:var(--clay);color:#fff;z-index:9;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));overflow:hidden auto}
+.over{position:fixed;inset:0;background:var(--clay);color:#fff;z-index:9;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top,0px)) 16px max(18px,env(safe-area-inset-bottom));overflow:hidden auto}
 .over>*{flex-shrink:0;width:100%;max-width:640px;margin-inline:auto;position:relative;z-index:1}
-.row{display:flex;gap:8px;justify-content:space-between}.row button{padding:0 14px;background:#062b34}
+.row{display:flex;gap:8px;justify-content:space-between}.row button{padding:0 16px;min-height:48px;background:#062b34}
 #segs{display:flex;gap:3px;margin-top:12px}#segs i{flex:1;height:8px;border-radius:3px;background:#ffffff40;overflow:hidden}#segs b{display:block;height:100%;background:var(--ball);width:0}
 .over>#stage{flex:1 1 170px;min-height:150px;z-index:0;display:grid;place-items:center}#stage svg{width:100%;height:100%;overflow:visible}
 #flash{position:absolute;inset:0;display:grid;place-items:center;font-size:120px;color:var(--ball);opacity:0;pointer-events:none;text-shadow:0 4px 0 #0b2c35}
 #flash.go1{animation:fl .9s ease-out}@keyframes fl{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.08)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.3)}}
 #info{text-align:center;padding-top:10px}
 #phase{font-weight:600;font-size:17px}#pName{font-size:clamp(30px,8vw,42px)}#pCue{margin:5px auto 0;min-height:3em;font-size:17px;max-width:44ch;line-height:1.4}
-.ctl{display:grid;grid-template-columns:1fr 164px 1fr;align-items:center;justify-items:center;margin-top:8px}
-#pause{width:164px;height:164px;border-radius:50%;padding:0;position:relative;display:grid;place-content:center;background:var(--deep)}
+.ctl{display:grid;grid-template-columns:1fr 150px 1fr;gap:12px;align-items:center;justify-items:center;margin-top:8px}
+#pause{width:150px;height:150px;border-radius:50%;padding:0;position:relative;display:grid;place-content:center;background:var(--deep)}
 #pause svg{position:absolute;inset:0;transform:rotate(-90deg)}#pause circle{fill:none;stroke-width:11}
-#time{font-size:76px;line-height:.9;font-variant-numeric:tabular-nums}#pTxt{font-size:15px}
+#time{font-size:70px;line-height:.9;font-variant-numeric:tabular-nums}#pTxt{font-size:15px}
 .hold{width:84px;min-height:76px;position:relative;overflow:hidden;background:var(--deep);font-size:15px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
 .hold::before{content:"";position:absolute;inset:0;background:var(--ball);transform:scaleX(0);transform-origin:left}
 .hold.dn::before{transform:scaleX(1);transition:transform .8s linear}.hold span{position:relative}.hold small{display:block;font-weight:400;font-size:13px}.hold.dn{color:#0b2c35;background:#d9a18d}
 #hint{text-align:center;min-height:22px;font-size:15px;margin-top:6px}
 #ask,#prep{justify-content:center;gap:18px}#ask{background:#062b34f2;z-index:12}#prep{background:var(--wall);justify-content:flex-start}
-#prep{gap:22px}#prep h2{font-size:42px}.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px}.items div{display:flex;gap:14px;align-items:center;background:#ffffff17;border-radius:14px;padding:10px 12px;font-size:16px;line-height:1.2;font-weight:600}.items .ico{width:36px;height:36px}
+#prep{gap:22px}#prep h2{font-size:42px}.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px}.items div{display:flex;gap:10px;align-items:center;background:#ffffff17;border-radius:14px;padding:12px 10px;font-size:15px;line-height:1.2;font-weight:600}.items .ico{width:30px;height:30px}
 .items small{display:block;font-weight:400;font-size:14px;margin-top:3px}
-.tog{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tog button{background:#ffffff1c;padding:8px 12px}.tog [aria-pressed=true]{background:#fff;color:#0b2c35}
+.tog{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tog button{min-height:48px}.tog button{background:#ffffff1c;padding:8px 12px}.tog [aria-pressed=true]{background:#fff;color:#0b2c35}
 #done{gap:18px;background:var(--wall)}#done h2{font-size:50px}#dMed{text-align:center;margin-top:12px}#dMed svg{width:132px;height:152px;animation:pop .7s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(0) rotate(-40deg)}}
 #rate .ex{border-color:#ffffff40;grid-template-columns:1fr}#rate .step button,#undo{background:#062b34}
 .cf{position:fixed!important;top:-20px;width:10px!important;height:16px;z-index:3;pointer-events:none;animation:cf 3s ease-in forwards}@keyframes cf{to{transform:translate(var(--x),110vh) rotate(900deg)}}
