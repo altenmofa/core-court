@@ -62,9 +62,7 @@ svg.fig{display:block;width:100%;height:auto}.ico{width:34px;height:34px;flex:no
 .gear button{display:flex;align-items:center;gap:8px;padding:12px 10px;min-height:60px;text-align:left;background:var(--tint);font-size:15px;border:2px solid transparent}
 .gear [aria-pressed=true]{border-color:var(--wall);background:var(--wall);color:#fff}.gear [aria-pressed=false] .ico{opacity:.45}
 .pre{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.pre button{background:var(--tint);padding:0 16px;min-height:48px}.pre [aria-pressed=true]{background:var(--clay);color:#fff}
-.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px;margin:18px 0 30px}
-.pick button{background:var(--tint);padding:0;text-align:left;overflow:hidden;display:grid;grid-template-columns:118px 1fr;align-items:stretch}
-.pick svg{height:100%;min-height:92px}.pick div{padding:12px 14px;align-self:center}
+.pick{margin:0 0 30px}
 .pick b{font:700 21px/1.05 "Barlow Condensed",sans-serif}.pick small{display:block;font-weight:400;font-size:14px;margin-top:4px;line-height:1.35}
 .pick button[aria-pressed=true]{background:var(--clay);color:#fff}
 .cols{display:grid;gap:26px 48px}@media(min-width:760px){.cols{grid-template-columns:1.5fr 1fr}}
@@ -157,10 +155,12 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 #ex>.pic{z-index:0;flex:1 1 220px;min-height:180px;display:grid;place-items:center}#ex .pic svg{width:100%;height:100%;overflow:visible}#ex h2{font-size:clamp(34px,9vw,46px);margin-top:12px}#ex .need{margin-top:14px}
 #lvs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px}#lvs button{background:var(--deep);min-height:52px;font-size:18px;padding:0}#lvs .me{outline:3px solid var(--ball);outline-offset:-3px}#lvs [aria-pressed=true]{background:#fff;color:#0b2c35}
 #exS{margin-top:14px}#exS:disabled{opacity:1;background:#ffffff26;color:#fff;box-shadow:none}
+#pre{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#pre button{padding:0 4px;font-size:15px}#fl,#sk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#fl button,#sk button{padding:0 4px;font-size:15px}
+.pick .lane .tile{flex-basis:210px}.pick .tile span{padding:11px 13px 14px}.pick .tile b{font:700 22px/1.05 "Barlow Condensed",sans-serif;display:block}.pick .tile[aria-pressed=true]{background:var(--clay);color:#fff}.pick .tile[aria-pressed=true] small{color:#fff}.pick h3{margin-top:22px}.pick .lane{margin-top:10px}
 </style>
 <div id="vU" hidden>
 <section class="band" id="uTop"><div class="in"><h1>Übungen</h1><p style="margin-top:8px">Welchen Skill willst du schaffen?</p><div class="pre" id="sk"></div><ol id="way"></ol><button class="go" id="skGo" style="margin-top:18px"></button></div></section>
-<section class="band"><div class="in"><h2>Alle Übungen</h2><div class="pre" id="fl"></div><div id="lib"></div></div></section>
+<section class="band"><div class="in"><h2 id="libT"></h2><div class="pre" id="fl"></div><div id="lib"></div></div></section>
 <section class="band" style="background:var(--tint)"><div class="in two">
 <div><h3>Sauber vor lang</h3><p style="margin-top:6px">Bei Übungen auf dem Rücken bleibt der untere Rücken am Boden. Hebt er ab, zieh die Knie näher ran. Bei stechendem Schmerz brichst du ab.</p></div>
 <div><h3>Material prüfen</h3><p style="margin-top:6px">Schau das Band vor jedem Training auf Risse an und zieh es nie Richtung Gesicht. Die Stange muss fest sitzen. Häng dich mit dem Rücken zur Wand und angewinkelten Knien daran.</p></div></div></section>
@@ -261,7 +261,7 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
 {
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* Material */
-const G={mat:['Matte','M3 26h28l3-5H8z','#2f97a3'],ball:['Gymnastikball'],bar:['Klimmzugstange'],grip:['Liegestützgriffe'],band:['Widerstandsband'],ring:['Pilates-Ring'],mini:['Kleiner Pilates-Ball']};
+const G={mat:['Matte','M3 26h28l3-5H8z','#2f97a3'],ball:['Gymnastikball'],bar:['Klimmzugstange'],grip:['Liegestützgriffe'],band:['Widerstandsband'],ring:['Pilates-Ring'],mini:['Kleiner Pilates-Ball'],chair:['Stuhl'],towel:['Handtuch']};
 const ico=g=>`<svg class="ico" viewBox="0 0 34 34" aria-hidden="true">${{
 mat:'<rect x="2" y="19" width="25" height="7" rx="2" fill="#3fb0bd"/><circle cx="26" cy="19.500" r="6.500" fill="#2b8f9b"/><circle cx="26" cy="19.500" r="2.500" fill="#0b2c35"/>',
 ball:'<circle cx="17" cy="17" r="14" fill="#e6f03c"/><path d="M3 17Q17 9 31 17M3 17Q17 25 31 17" fill="none" stroke="#a9b31c" stroke-width="1.500"/>',
@@ -269,6 +269,8 @@ bar:'<path d="M4 4v26M30 4v26" stroke="#7fa3ab" stroke-width="4"/><path d="M4 10
 grip:'<path d="M5 27h24M9 27V13h16v14" fill="none" stroke="#7fa3ab" stroke-width="4" stroke-linejoin="round"/><path d="M10 13h14" stroke="#d5663e" stroke-width="7"/>',
 band:'<path d="M5 24C5 6 15 6 17 17s12 11 12-7" fill="none" stroke="#ef6d8f" stroke-width="5" stroke-linecap="round"/>',
 ring:'<circle cx="17" cy="17" r="12" fill="none" stroke="#a78be0" stroke-width="4"/><path d="M5 13v8M29 13v8" stroke="#6f52b5" stroke-width="5" stroke-linecap="round"/>',
+chair:'<path d="M10 4v26M10 19h15v11" fill="none" stroke="#d8b98a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+towel:'<rect x="4" y="13" width="26" height="6" rx="3" fill="#ff86a5"/><rect x="4" y="20" width="26" height="6" rx="3" fill="#d9647f"/>',
 mini:'<circle cx="17" cy="20" r="9" fill="#ef8f5b"/><path d="M12 16q3-3 6-3" fill="none" stroke="#ffd7bf" stroke-width="2" stroke-linecap="round"/>'}[g]}</svg>`;
 /* Figur. Winkel in Grad, 0 rechts, 90 oben. Pose: Rumpf(Hüfte>Schulter), Oberarm, Unterarm, Oberschenkel, Unterschenkel, dann optional ferne Seite.
    at: Gelenk mit festem Ort (b: Ort am Ende). K: feste Hände/Füße [x,y,Beugeseite,x2,y2].
@@ -349,6 +351,78 @@ ringrock:{n:'Hollow Rocks mit Pilates-Ring',q:'Ring zwischen den Knöcheln drüc
 teaser:{n:'Teaser mit Pilates-Ring',q:'Ring zwischen den Knöcheln. Wirbel für Wirbel zum V aufrollen und wieder abrollen.',f:1,g:['ring'],alt:['vup'],at:['hip',108,141],A:[176,150,150,20,20],B:[124,24,24,44,44],c:[-3,-2],ring:'shin',ft:'point'},
 minicross:{n:'Gedrehter Crunch über dem Ball',q:'Ball hinter den unteren Rücken. Beim Aufrollen Ellbogen und Gegenknie zusammenführen.',f:1,g:['mini'],alt:['russ'],at:['hip',108,141],A:[153,70,-160,0,0,70,-160],B:[124,10,140,0,0,40,150],c:[-2,-6],K:{foot:[158,144,1],foot2:[158,144,1,146,112]},small:[83,141],ft:'flat',ft2:'flat>flex'},
 scissor:{n:'Schere, Ball unterm Becken',q:'Kleinen Ball unter das Kreuzbein. Gestreckte Beine langsam gegengleich wechseln.',f:1,g:['mini'],alt:['legdown'],at:['hip',115,123],A:[202,0,0,86,86,0,0,30,30],B:[202,0,0,30,30,0,0,86,86],small:[111,141],ft:'point'},
+/* Stuhl */
+chairknee:{tall:1,n:'Knieheben auf dem Stuhl',q:'Vorn auf der Stuhlkante sitzen, groß machen. Ein Knie langsam heben, ohne nach hinten zu kippen.',f:1,g:['chair'],alt:['sitlift'],chair:[62,-1],at:['hip',88,105],A:[86,-105,-70,0,0],B:[86,-105,-70,0,0,-105,-70,0,0],K:{foot:[126,144,1,118,108],foot2:[126,144,1]},ft:'flat>flex',ft2:'flat'},
+chairlean:{tall:1,n:'Beinstrecken auf dem Stuhl',q:'Hände an der Sitzfläche, leicht zurücklehnen. Beine strecken und wieder zur Brust ziehen.',f:1,g:['chair'],alt:['tuckup'],chair:[62,-1],at:['hip',92,105],A:[112,-120,-75,58,-40],B:[124,-108,-62,10,6],ft:'flex>point'},
+chairbike:{tall:1,n:'Radfahren auf dem Stuhl',q:'Hände an die Schläfen, zurücklehnen. Knie und Gegenellbogen im Wechsel zusammenführen.',f:1,g:['chair'],alt:['bandbike'],chair:[62,-1],at:['hip',92,105],A:[118,20,140,68,-45,50,150,8,4],B:[112,50,150,8,4,20,140,68,-45],ft:'flex'},
+chairplank:{n:'Stütz mit Füßen auf dem Stuhl',q:'Stuhl gegen die Wand stellen. Hände am Boden, Füße auf den Sitz, ein Knie zur Brust ziehen.',f:-1,g:['chair'],alt:['climb'],chair:[158,1],at:['hand',50,145],A:[174,-90,-90,-7,-7],B:[176,-90,-90,-118,-30,-90,-90,-7,-7],ft:'toe'},
+chairpike:{n:'Pike-Stütz am Stuhl',q:'Füße auf den Sitz, Hände nah heranwandern, Hüfte hoch über die Schultern. Drücken und halten.',f:-1,g:['chair'],alt:['pikehold'],chair:[112,1],tall:1,at:['hand',58,145],A:[222,-90,-90,0,0],B:[238,-90,-90,0,0],K:{foot:[130,104,1]},ft:'toe'},
+chsup:{tall:1,n:'Schulterdrücken am Stuhl',q:'Hände auf die Stuhlkante, Po davor. Mit gestreckten Armen die Schultern nach unten drücken und wieder lösen.',f:1,g:['chair'],alt:['scappush'],chair:[50,-1],at:['hand',82,111],A:[90,-110,-110,0,0],B:[90,-110,-110,0,0],as:[.86,1],K:{foot:[142,144,1]},ft:'flat'},
+chknee:{tall:1,n:'Stuhlstütz mit Knieheben',q:'Im Stütz vor dem Stuhl ein Knie heben, kurz halten, wechseln. Schultern bleiben tief.',f:1,g:['chair'],alt:['tuckup'],chair:[50,-1],at:['hand',82,111],A:[90,-110,-110,0,0],B:[92,-110,-110,0,0,-110,-110,0,0],K:{foot:[142,144,1,132,112],foot2:[142,144,1]},ft:'flat>flex',ft2:'flat'},
+dip1:{tall:1,n:'Dips am Stuhl, Knie gebeugt',q:'Po nah am Stuhl nach unten, Ellbogen zeigen nach hinten. Nur so tief, wie die Schultern sich gut anfühlen.',f:1,g:['chair'],alt:['scappush'],chair:[50,-1],at:['hip',101,106],b:[104,126],A:[90,0,0,0,0],B:[92,0,0,0,0],K:{hand:[82,111,-1],foot:[142,144,1]},ft:'flat'},
+dip2:{tall:1,n:'Dips am Stuhl, Beine lang',q:'Beine strecken, Fersen am Boden. Langsam ablassen, kräftig hochdrücken.',f:1,g:['chair'],alt:['lean'],chair:[50,-1],at:['hip',101,106],b:[104,127],A:[90,0,0,0,0],B:[92,0,0,0,0],K:{hand:[82,111,-1],foot:[165,143,1]},ft:'flex'},
+chlsit:{tall:1,n:'L-Sit vor dem Stuhl',q:'Hände auf die Stuhlkante, Füße vom Boden lösen, Beine strecken. Erst drei Sekunden, dann mehr.',f:1,g:['chair'],alt:['vup'],chair:[50,-1],at:['hand',82,111],A:[90,-110,-110,42,-50],B:[90,-110,-110,5,3],ft:'point'},
+/* Beine und Knie */
+wallsit:{tall:1,n:'Wandsitz',q:'Rücken an die Wand, Knie im rechten Winkel, Fersen fest. Ruhig atmen und den Bauch anspannen.',f:1,wall:84,at:['hip',95,96],b:[95,109],A:[90,-70,-20,0,0],B:[90,-70,-20,0,0],K:{foot:[130,144,1]},ft:'flat'},
+chstand:{n:'Aufstehen ohne Hände',q:'Vom Stuhl aufstehen und in vier Sekunden wieder hinsetzen. Knie zeigen über die Zehen.',f:1,big:1,g:['chair'],alt:['wallsit'],chair:[74,-1],at:['hip',100,105],b:[121,75],A:[74,-10,-5,0,0],B:[89,-30,-25,0,0],K:{foot:[124,144,1]},ft:'flat'},
+bulg:{n:'Kniebeuge mit Fuß auf dem Stuhl',q:'Hinterer Fuß auf dem Sitz. Gerade nach unten, Druck auf die vordere Ferse, Becken bleibt stabil.',f:1,sw:1,big:1,g:['chair'],alt:['skater'],chair:[46,-1],at:['hip',112,82],b:[111,104],A:[86,-88,-80,0,0],B:[80,-80,-70,0,0],K:{foot:[136,144,1],foot2:[78,108,1]},ft:'flat',ft2:'point'},
+skater:{n:'Skater-Kniebeuge',q:'Auf einem Bein nach unten, das hintere Knie tippt fast den Boden. Arme nach vorn als Gegengewicht.',f:1,sw:1,big:1,at:['hip',116,75],b:[104,106],A:[90,-60,-50,0,0,-60,-50,-94,-110],B:[60,-5,0,0,0,-5,0,-102,165],K:{foot:[122,144,1],foot2:0},ft:'flat',ft2:'point'},
+pistol:{n:'Einbeinig vom Stuhl aufstehen',q:'Ein Bein lang nach vorn, mit dem anderen aufstehen und langsam wieder setzen.',f:1,sw:1,big:1,g:['chair'],alt:['skater'],chair:[74,-1],at:['hip',100,105],b:[119,75],A:[72,0,4,0,0,0,4,4,2],B:[88,-20,-15,0,0,-20,-15,-48,-45],K:{foot:[122,144,1],foot2:0},ft:'flat',ft2:'flex'},
+/* Füße und Gleichgewicht */
+calf:{n:'Wadenheben im Stand',q:'Langsam auf die Zehenspitzen, oben zwei Sekunden halten, langsam ab. Knöchel kippen nicht nach außen.',f:1,big:1,at:['hip',116,74],b:[118,65],A:[90,-88,-84,-90,-90],B:[90,-88,-84,-90,-90],ft:'flat>toe'},
+balance:{n:'Einbeinstand',q:'Auf einem Bein stehen, Fuß aktiv in den Boden drücken. Beim Zähneputzen gleich nochmal.',f:1,sw:1,big:1,at:['hip',116,74],b:[118,74],A:[88,-60,-30,-90,-90,-60,-30,-8,-92],B:[93,-60,-30,-92,-90,-60,-30,-4,-92],ft:'flat',ft2:'rel'},
+calf1:{n:'Einbeiniges Wadenheben',q:'Ein Fuß frei, auf dem anderen langsam hoch und ab. Wenn nötig mit einem Finger an der Wand.',f:1,sw:1,big:1,at:['hip',116,74],b:[118,65],A:[90,-88,-84,-90,-90,-88,-84,-84,-150],B:[90,-88,-84,-90,-90,-88,-84,-84,-150],ft:'flat>toe',ft2:'rel'},
+clock:{n:'Fuß-Uhr',q:'Auf einem Bein leicht in die Knie. Der andere Fuß tippt nach vorn, zur Seite und nach hinten.',f:1,sw:1,big:1,at:['hip',114,79],b:[118,80],A:[84,-50,-20,0,0,-50,-20,-52,-48],B:[74,-50,-20,0,0,-50,-20,-126,-136],K:{foot:[116,144,1],foot2:0},ft:'flat',ft2:'rel'},
+towelbal:{n:'Einbeinstand auf dem Handtuch',q:'Handtuch falten und draufstellen, Augen zu. Zehen krallen nicht, der Fuß arbeitet trotzdem.',f:1,sw:1,big:1,g:['towel'],alt:['clock'],towel:'under',at:['hip',116,73],b:[119,73],A:[87,-40,-10,-90,-90,-40,-10,-2,-94],B:[94,-40,-10,-93,-90,-40,-10,3,-92],ft:'flat',ft2:'rel'},
+/* Schulter und Haltung */
+wallangel:{n:'Wandengel',q:'Rücken und Hinterkopf an die Wand. Arme angewinkelt an der Wand hoch und runter schieben.',f:0,big:1,at:['hip',120,77],A:[90,-28,72,0,0,208,108],B:[90,52,84,0,0,128,96],K:{foot:[132,144,1],foot2:[108,144,-1]},ft:'r',ft2:'l'},
+ytw:{n:'Y und T in Bauchlage',q:'Auf dem Bauch, Stirn am Boden. Arme abheben, vom Y zum T ziehen, Daumen zeigen zur Decke.',f:0,back:1,top:1,at:['hip',120,82],A:[90,60,60,-86,-88,120,120,-94,-92],B:[90,2,2,-86,-88,178,178,-94,-92],ft:'v'},
+swim:{n:'Schwimmer in Bauchlage',q:'Arme von vorn in großem Bogen bis zum Po führen, ohne den Boden zu berühren. Handflächen drehen mit.',f:0,back:1,top:1,at:['hip',120,82],A:[90,80,84,-86,-88,100,96,-94,-92],B:[90,-50,-105,-86,-88,230,285,-94,-92],ft:'v'},
+towelpull:{n:'Handtuch-Zug in Bauchlage',q:'Handtuch breit fassen und auseinanderziehen. Brust anheben, Handtuch zum Nacken ziehen.',f:0,back:1,top:1,g:['towel'],alt:['swim'],band:['hand','h2'],at:['hip',120,82],A:[90,66,80,-86,-88,114,100,-94,-92],B:[90,-22,82,-86,-88,202,98,-94,-92],ft:'v'},
+superpull:{n:'Superman mit Armzug',q:'Brust und Beine abheben. Ellbogen kraftvoll nach hinten ziehen, wieder lang strecken.',f:-1,at:['hip',118,141],A:[164,168,168,12,12],B:[161,18,172,14,14],c:[4,5],ft:'point'},
+/* Handtuch als Slider */
+sltuck:{n:'Knie ranziehen auf dem Handtuch',q:'Füße aufs Handtuch, hoher Stütz. Beide Knie zur Brust gleiten lassen und zurück.',f:-1,g:['towel'],alt:['climb'],towel:'foot',at:['hand',58,145],A:[158,-90,-90,0,0],B:[186,-90,-90,0,0],K:{foot:[166,137,-1,122,137]},ft:'toe'},
+slmount:{n:'Gleitende Bergsteiger',q:'Ein Fuß gleitet nach vorn, der andere zurück. Hüfte bleibt tief, Tempo ruhig.',f:-1,g:['towel'],alt:['climb'],towel:'foot',at:['hand',58,145],A:[158,-90,-90,0,0],B:[163,-90,-90,0,0,-90,-90,0,0],K:{foot:[166,137,-1,108,137],foot2:[166,137,-1]},ft:'toe'},
+slcurl:{n:'Beincurl auf dem Handtuch',q:'Rückenlage, Fersen aufs Handtuch, Hüfte hoch. Fersen langsam weg- und wieder heranziehen.',f:1,g:['towel'],alt:['bridge1'],towel:'foot',at:['sho',58,141],A:[196,0,0,0,0],B:[206,0,0,0,0],K:{foot:[170,142,1,136,142]},ft:'flex'},
+slpike:{n:'Gleitender Pike',q:'Beine gestreckt, Füße auf dem Handtuch. Hüfte zur Decke ziehen, die Zehen gleiten mit.',f:-1,g:['towel'],alt:['pikehold'],towel:'foot',at:['hand',58,145],A:[158,-90,-90,0,0],B:[214,-90,-90,0,0],K:{foot:[166,137,-1,116,137]},ft:'toe'},
+slroll:{n:'Handtuch-Rollout im Knien',q:'Knie auf die Matte, Hände aufs Handtuch. Nach vorn gleiten, bevor der Rücken durchhängt zurück.',f:-1,g:['towel'],alt:['longplank'],towel:'hand',at:['knee',165,144],A:[158,0,0,-80,0],B:[172,0,0,-42,0],K:{hand:[112,145,1,50,145]},ft:'point'},
+/* Tierisch */
+bear:{n:'Bärenstand',q:'Vierfüßler, Knie schweben zwei Fingerbreit über dem Boden. Rücken flach wie ein Tisch.',f:-1,at:['hand',78,145],A:[162,-90,-90,0,0],B:[168,-90,-90,0,0],K:{foot:[153,137,-1]},ft:'toe'},
+bearsh:{n:'Bär mit Schultertippen',q:'Im Bärenstand abwechselnd zur Gegenschulter tippen. Die Hüfte bleibt ruhig wie ein Tablett.',f:-1,at:['hand',78,145],A:[166,-90,-90,0,0,-90,-90],B:[166,-90,-90,0,0,-128,28],K:{foot:[153,137,-1]},ft:'toe'},
+crab:{n:'Krabbe mit Griff zur Decke',q:'Rücklings auf Händen und Füßen. Hüfte hoch, einen Arm über den Kopf zur Decke strecken, wechseln.',f:1,at:['hand',78,145],A:[136,-90,-90,0,0,-90,-90],B:[172,-90,-90,0,0,118,124],K:{foot:[158,144,1]},ft:'flat'},
+sitthru:{n:'Sit-Through',q:'Aus dem Bärenstand ein Bein unter dem Körper durchschieben, freie Hand zur Decke, zurück.',f:-1,at:['hand',86,145],A:[166,-90,-90,0,0,-90,-90,0,0],B:[160,-90,-90,0,0,96,92,0,0],K:{foot:[158,137,-1],foot2:[158,137,-1,62,141]},ft:'toe',ft2:'toe>flex'},
+bearwalk:{n:'Bärengang',q:'Knie tief, diagonal Hand und Fuß versetzen: drei Schritte vor, drei zurück. Leise wie eine Katze.',f:-1,at:['hand',78,145],A:[166,-90,-90,0,0,-106,-92,0,0],B:[164,-90,-90,0,0,-120,-55,0,0],K:{foot:[153,137,-1],foot2:[153,137,-1,134,124]},ft:'toe'},
+/* Wand und Handstand */
+wallpush:{n:'Wand-Liegestütz',q:'Hände auf Brusthöhe an die Wand, Körper als Brett. Ellbogen beugen, kräftig wegdrücken.',f:1,big:1,wall:168,at:['foot',106,144],A:[72,0,0,-108,-108],B:[66,0,0,-114,-114],K:{hand:[164,42,-1]},ft:'flat'},
+pikehold:{n:'Pike-Stütz',q:'Hüfte hoch wie im herabschauenden Hund, Gewicht auf die Hände. Ohren neben den Oberarmen.',f:-1,at:['hand',72,145],A:[226,-128,-128,0,0],B:[231,-122,-122,0,0],K:{foot:[146,137,1]},ft:'toe'},
+wallL:{n:'L-Handstand an der Wand',q:'Hände ein Bein lang vor der Wand, Füße auf Hüfthöhe an die Wand. Schultern über den Händen.',f:-1,tall:1,wall:172,at:['hand',94,145],A:[256,-90,-90,-4,-4],B:[268,-90,-90,0,0],ft:'flex'},
+wallhs:{n:'Handstand, Bauch zur Wand',q:'Mit den Füßen die Wand hochlaufen, Bauch zur Wand. Lang machen und rechtzeitig zurücklaufen. Umfeld frei räumen.',f:-1,big:1,wall:138,at:['hand',118,145],A:[262,-90,-90,80,80],B:[266,-90,-90,83,83],as:[.94,1.02],ft:'point'},
+hstap:{n:'Handstand mit Gewicht verlagern',q:'Bauch zur Wand, Gewicht auf eine Hand schieben, die andere kurz lösen. Nur wenn du sicher eine halbe Minute stehst.',f:-1,big:1,wall:138,at:['hand',118,145],A:[265,-90,-90,82,82,-90,-90],B:[265,-90,-90,82,82,-122,-40],ft:'point'},
+/* Core im Stehen */
+march:{n:'Marschieren mit Gegendruck',q:'Knie heben und mit der Hand dagegendrücken. Fünf Sekunden Druck, dann wechseln.',f:1,big:1,at:['hip',114,74],A:[90,-88,-80,-90,-90,-88,-80,-90,-90],B:[88,-62,-34,-90,-90,-100,-90,4,-90],ft:'flat',ft2:'flat>rel'},
+crossc:{n:'Knie zum Ellbogen im Stand',q:'Hände an die Schläfen. Knie und Ellbogen seitlich zusammenführen, gerade wieder aufrichten.',f:0,big:1,at:['hip',116,75],A:[90,22,138,-84,-90,158,42,0,0],B:[74,-28,112,18,-98,150,34,0,0],K:{foot2:[110,144,-1]},ft:'r',ft2:'l'},
+windmill:{n:'Windmühle',q:'Breiter Stand, eine Hand zur Decke. Mit geradem Rücken zur Seite kippen, die andere Hand Richtung Fuß.',f:0,sw:1,big:1,at:['hip',122,79],b:[132,82],A:[90,6,6,0,0,174,174],B:[158,82,82,0,0,-104,-104],K:{foot:[150,144,1],foot2:[98,144,-1]},ft:'r',ft2:'l'},
+towelbend:{n:'Seitbeuge mit Handtuch',q:'Handtuch über dem Kopf auseinanderziehen, Spannung halten und langsam zur Seite neigen.',f:0,sw:1,big:1,g:['towel'],alt:['sidebend'],band:['hand','h2'],at:['hip',116,76],b:[126,77],A:[90,62,78,0,0,118,102],B:[114,86,102,0,0,142,126],K:{foot:[134,144,1],foot2:[106,144,-1]},ft:'r',ft2:'l'},
+sidescale:{n:'Seitliche Standwaage',q:'Auf einem Bein stehen, Oberkörper und freies Bein seitlich zur Waage senken. Langsam, mit Blick auf einen Punkt.',f:0,sw:1,big:1,at:['hip',112,75],b:[116,77],A:[90,-70,-70,-82,-86,110,110,0,0],B:[140,-18,-18,-14,-14,150,150,0,0],K:{foot2:[108,144,-1]},ft:'r',ft2:'l'},
+/* Rollen */
+rollup:{n:'Roll-Up',q:'Aus der Rückenlage Wirbel für Wirbel aufrollen, Hände Richtung Füße, genauso langsam zurück.',f:1,at:['hip',100,141],A:[178,176,176,0,0],B:[58,-14,-14,0,0],c:[-2,5],ft:'flex'},
+ballroll:{n:'Rollen wie ein Ball',q:'Ganz klein machen, Schienbeine halten. Auf dem runden Rücken zurück- und wieder in die Balance rollen.',f:1,at:['hip',104,141],b:[122,116],A:[112,-32,-10,76,-48],B:[202,58,80,166,42],c:[7,8],ft:'point'},
+candle:{n:'Kerze',q:'Beine zur Decke, Hüfte nachschieben, Hände stützen den Rücken. Gewicht auf den Schultern, nie auf dem Nacken.',f:1,tall:1,at:['sho',84,141],A:[182,0,0,96,94],B:[258,0,0,84,88],K:{hand:[118,143,1]},ft:'point'},
+dragtuck:{n:'Dragon Flag mit angezogenen Knien',q:'Hinter dem Kopf an einem schweren Sofa festhalten. Hüfte hoch, mit angezogenen Knien langsam ablassen.',f:1,at:['sho',84,139],A:[238,170,176,122,-12],B:[202,170,176,112,-20],ft:'point'},
+drag:{n:'Dragon Flag langsam ablassen',q:'Körper steif wie ein Brett, vom Schulterstand langsam absenken. Sobald die Hüfte knickt, neu ansetzen.',f:1,tall:1,at:['sho',84,139],A:[242,170,176,62,62],B:[204,170,176,24,24],ft:'point'},
+/* Neue Dehnungen */
+pigeon:{n:'Taube',q:'Vorderes Bein angewinkelt vor dir, hinteres lang. Hüfte sinken lassen, Oberkörper nach vorn neigen.',f:1,sw:1,at:['hip',98,130],A:[84,0,0,-14,186,0,0,190,186],B:[48,0,0,-14,186,0,0,190,186],K:{hand:[124,145,-1,160,143]},ft:'point'},
+openbook:{n:'Open Book',q:'Seitlage, Knie gebeugt übereinander. Den oberen Arm wie eine Buchseite öffnen, Blick folgt der Hand.',f:0,sw:1,top:1,at:['hip',120,66],A:[90,4,4,-10,-80,22,14,-14,-84],B:[90,4,4,-10,-80,176,180,-14,-84],ft:'v'},
+thread:{n:'Nadel einfädeln',q:'Vierfüßler. Einen Arm unter dem Körper durchschieben, Schulter ablegen, tief in den Rücken atmen.',f:-1,sw:1,at:['knee',126,144],A:[158,0,0,-90,0,-90,-90],B:[198,0,0,-90,0,-28,2],K:{hand:[80,145,1,58,145],hand2:0},ft:'point'},
+world:{n:'Die beste Dehnung der Welt',q:'Großer Ausfallschritt, eine Hand am Boden. Die andere zur Decke aufdrehen, Blick geht mit.',f:1,sw:1,at:['hip',100,119],A:[26,0,0,0,0,-86,-86,198,198],B:[30,0,0,0,0,92,92,198,198],K:{hand:[146,145,1],hand2:0,foot:[138,144,1],foot2:0},ft:'flat',ft2:'rel'},
+fig4:{n:'Liegende Vier',q:'Knöchel auf das andere Knie legen, Oberschenkel heranziehen. Dehnt Po und Hüfte.',f:1,sw:1,at:['hip',112,141],A:[180,24,24,52,158,24,24,72,-14],B:[178,30,30,66,170,30,30,86,0],ft:'flex'},
+hamch:{n:'Beinrückseite am Stuhl',q:'Ferse auf den Sitz, Bein lang. Mit geradem Rücken aus der Hüfte nach vorn neigen.',f:1,sw:1,big:1,g:['chair'],alt:['fold'],chair:[150,1],at:['hip',104,75],A:[84,-60,-40,0,0],B:[52,-40,-30,0,0],K:{foot:[162,106,1],foot2:[104,144,1]},ft:'flex',ft2:'flat'},
+calfw:{n:'Wadendehnung an der Wand',q:'Hände an die Wand, hinteres Bein lang, Ferse bleibt am Boden. Hüfte nach vorn schieben.',f:1,sw:1,big:1,wall:172,at:['hip',112,81],b:[117,82],A:[72,0,0,0,0],B:[68,0,0,0,0],K:{hand:[168,46,-1],foot:[142,144,1],foot2:[78,142,1]},ft:'flat'},
+latch:{n:'Rückenstrecker am Stuhl',q:'Hände auf die Lehne, zurückgehen, Oberkörper sinken lassen. Achseln Richtung Boden.',f:1,big:1,g:['chair'],alt:['puppy'],chair:[150,1],at:['hip',86,77],A:[6,8,8,0,0],B:[-8,14,14,0,0],K:{hand:[184,74,1],foot:[86,144,1]},ft:'flat'},
+butter:{n:'Schmetterling',q:'Fußsohlen aneinander, Knie locker nach außen sinken lassen. Aufrecht bleiben, nicht wippen.',f:0,at:['hip',120,133],A:[90,-52,-108,22,-160,232,288,158,-20],B:[90,-52,-108,6,-166,232,288,174,-14],ft:'v'},
+deepsq:{n:'Tiefe Hocke',q:'Füße etwas breiter, Fersen am Boden, tief sinken. Ellbogen drücken die Knie sanft nach außen.',f:1,big:1,at:['hip',100,121],b:[102,126],A:[72,-52,18,0,0],B:[66,-52,18,0,0],K:{foot:[118,144,1]},ft:'flat'},
+wrist:{n:'Handgelenke mobilisieren',q:'Vierfüßler, Hände flach. Schultern langsam über die Fingerspitzen schieben und zurück.',f:-1,at:['hand',76,145],A:[158,-100,-100,-90,0],B:[158,-74,-74,-90,0],ft:'point'},
+quad:{n:'Oberschenkel vorn im Stand',q:'Ferse zum Po ziehen, Knie zeigt nach unten, Becken nach vorn. Bei Bedarf an der Wand abstützen.',f:1,sw:1,big:1,at:['hip',116,74],b:[118,74],A:[90,-60,-20,-90,-90,-120,-72,-92,118],B:[92,-60,-20,-91,-90,-122,-74,-98,112],ft:'flat',ft2:'point'},
 /* Aufwärmen und Dehnen */
 tilt:{n:'Becken kippen',q:'Rücken flach in den Boden drücken, dann sanft lösen. Mit dem Ausatmen drücken.',f:1,at:['hip',112,141],A:[180,0,0,0,0],B:[180,0,0,0,0],K:{foot:[156,144,1]},c:[6,0],ft:'flat'},
 cat:{n:'Katze und Kuh',q:'Rücken rund zur Decke, dann langsam durchhängen lassen. Im Atemrhythmus.',f:-1,at:['hand',78,145],A:[158,-90,-90,-90,0],B:[158,-90,-90,-90,0],c:[13,-9],ft:'point'},
@@ -378,20 +452,39 @@ back:['Rückseite','Gegengewicht zu den Bauchmuskeln',['birddog','arch','revplan
 glute:['Hüfte','Po und Beinbeuger halten das Becken',['bridge','ballbridge','curl','curl1','hinge']],
 push:['Planche-Basis','Schultern und Core als eine Einheit',['scappush','lean','frog','lean1','tuckpl']],
 ring:['Pilates-Ring','Innenseite der Beine und tiefer Bauch zusammen',['ringbridge','ringlower','ringhollow','ringrock','teaser']],
+chair:['Stuhl-Core','Bauchtraining, das auch in der Pause geht',['chairknee','chairlean','chairbike','chairplank','chairpike']],
+slide:['Handtuch-Slider','Gleiten statt wippen: brennt nach wenigen Zügen',['sltuck','slmount','slcurl','slpike','slroll']],
+roll:['Rollen und Dragon Flag','Wirbel für Wirbel zur steifen Körperlinie',['rollup','ballroll','candle','dragtuck','drag']],
+stand:['Core im Stehen','Rumpfkraft, wie du sie im Alltag und auf dem Platz brauchst',['march','crossc','windmill','towelbend','sidescale']],
+dip:['Stuhl-Stütz','Starke Schultern und Arme für Stützpositionen',['chsup','chknee','dip1','dip2','chlsit']],
+tier:['Tierisch stark','Auf Händen und Füßen: der ganze Körper hält zusammen',['bear','bearsh','crab','sitthru','bearwalk']],
+wand:['Handstand-Weg','Schritt für Schritt kopfüber, mit der Wand als Partner',['wallpush','pikehold','wallL','wallhs','hstap']],
+knee:['Knie und Beine','Stabile Knie für Tennis, Joggen und Treppen',['wallsit','chstand','bulg','skater','pistol']],
+foot:['Füße und Gleichgewicht','Beugt dem Umknicken vor',['calf','balance','calf1','clock','towelbal']],
+sho:['Schulter und Haltung','Gegenmittel für Schreibtisch und Aufschlagschulter',['wallangel','ytw','swim','towelpull','superpull']],
 mini:['Kleiner Pilates-Ball','Unterer Bauch auf wackligem Untergrund',['toetap','minicrunch','minilower','minicross','scissor']]
 };
+const WU=[['tilt','wrist'],['cat','thread'],['ballsit','circ','deepsq'],['dog','world']];
 const S=[
-{id:'hollow',n:'Hollow Power',k:'Gerade Bauchmuskeln',t:'Bauchspannung von vorn: die Körperhaltung, auf der fast jeder Calisthenics-Skill aufbaut.',h:'hollow',w:['tilt','cat','ballsit','dog'],m:['hollow','plank','ball','lsit','back'],s:['cobra','hip','fold','child']},
-{id:'flank',n:'Flanken und Rotation',k:'Seitliche Bauchmuskeln',t:'Schräge Bauchmuskeln und Drehkraft. Das spürst du auch bei Vorhand und Aufschlag.',h:'star',w:['cat','tilt','ballsit','dog'],m:['side','wipe','chop','back','plank'],s:['sideball','twist','hip','child']},
-{id:'mob',n:'Stretch und Reset',k:'Dehnen und Beweglichkeit',t:'Zehn ruhige Dehnungen für Bauch, Flanken, Hüfte und Rücken. Ideal nach dem Studio.',h:'cobra',only:['cat','ballsit','dog','child','cobra','hip','fold','sideball','chest','twist']},
-{id:'bar',n:'Stütz und Zug',k:'Stützen, ziehen, halten',t:'Schultern und Core als Einheit. Mit Stange hängst du, ohne Stange ziehst du mit dem Band.',h:'lean',w:['cat','dog','tilt','ballsit'],m:['bar','push','hollow','lsit','glute'],s:['chest','cobra','hip','child']},
-{id:'ball',n:'Ball-Einheit',k:'Wackeln und gegenhalten',t:'Der Ball wackelt, dein Core hält dagegen. Hier arbeiten auch die kleinen Muskeln mit.',h:'pike',w:['ballsit','cat','tilt','dog'],m:['plank','ball','glute','chop','wipe'],s:['sideball','chest','fold','twist']},
-{id:'pil',n:'Pilates-Core',k:'Tiefe Bauchmuskeln',t:'Langsam, präzise und gemein: Ring und kleiner Ball treffen die tiefen Bauchmuskeln.',h:'ringhollow',w:['tilt','cat','circ','dog'],m:['ring','mini','side','back','hollow'],s:['cobra','twist','hip','child']},
-{id:'tennis',n:'Tennis-Core',k:'Drehen, bremsen, stabil stehen',t:'Für Aufschlag, Vorhand und lange Ballwechsel: Kraft aus dem Boden, gebremst vom Rumpf.',h:'chop4',w:['circ','cat','ballsit','dog'],m:['chop','side','glute','wipe','back'],s:['hip','sidebend','twist','puppy']},
-{id:'skill',n:'Skill-Tag',k:'L-Sit, Planche und Hollow',t:'Weniger Schweiß, mehr Können: Hier arbeitest du direkt an den Calisthenics-Skills.',h:'lsitfull',w:['cat','dog','tilt','circ'],m:['lsit','push','hollow','ball','back'],s:['puppy','fold','cobra','child']}
+{id:'hollow',c:0,n:'Hollow Power',k:'Gerade Bauchmuskeln',t:'Bauchspannung von vorn: die Körperhaltung, auf der fast jeder Calisthenics-Skill aufbaut.',h:'hollow',w:WU,m:['hollow',['plank','slide','tier'],['ball','chair','roll'],['lsit','mini'],['back','sho']],s:['cobra',['hip','quad'],['fold','hamch'],'child']},
+{id:'flank',c:0,n:'Flanken und Rotation',k:'Seitliche Bauchmuskeln',t:'Schräge Bauchmuskeln und Drehkraft. Das spürst du auch bei Vorhand und Aufschlag.',h:'star',w:WU,m:['side','wipe',['chop','stand'],['back','glute'],['plank','tier']],s:[['sideball','sidebend'],['twist','openbook'],['hip','pigeon'],'child']},
+{id:'chair',c:0,n:'Stuhl-Workout',k:'Nur Stuhl und Matte',t:'Ein stabiler Stuhl reicht. Setzen, stützen, drücken: überraschend anstrengend.',h:'chairplank',w:[['circ','deepsq'],'cat',['wrist','tilt'],['dog','world']],m:['chair','dip',['knee','glute'],['side','stand'],['chair','roll']],s:['hamch','latch',['hip','quad'],'child']},
+{id:'ball',c:0,n:'Ball-Einheit',k:'Wackeln und gegenhalten',t:'Der Ball wackelt, dein Core hält dagegen. Hier arbeiten auch die kleinen Muskeln mit.',h:'pike',w:WU,m:['plank','ball','glute',['chop','hollow'],['wipe','side']],s:['sideball','chest',['fold','fig4'],['twist','openbook']]},
+{id:'slide',c:0,n:'Handtuch-Slider',k:'Gleiten auf glattem Boden',t:'Ein Handtuch, ein glatter Boden und viel Spannung. Leise, simpel und richtig fies.',h:'slpike',w:WU,m:['slide',['tier','push'],['slide','roll'],['side','wipe'],['sho','back']],s:['cobra',['pigeon','hip'],['fold','butter'],'child']},
+{id:'pil',c:0,n:'Pilates-Core',k:'Tiefe Bauchmuskeln',t:'Langsam, präzise und gemein: Ring, kleiner Ball und saubere Rollbewegungen.',h:'ringhollow',w:[['tilt','wrist'],'cat',['circ','deepsq'],['dog','thread']],m:['ring','mini','roll',['side','wipe'],['back','hollow']],s:['cobra',['twist','openbook'],['hip','fig4'],'child']},
+{id:'stand',c:1,n:'Core im Stehen',k:'Ohne Matte, ohne Schwitzen',t:'Alles im Stehen: ideal für zwischendurch, im Urlaub oder wenn du nicht auf den Boden willst.',h:'windmill',w:['circ','calf','deepsq',['march','quad']],m:['stand','foot',['knee','chop'],['wand','stand'],['sho','knee']],s:['sidebend','calfw','quad',['hamch','latch']]},
+{id:'prev',c:1,n:'Prävention',k:'Knie, Füße, Schultern, Rücken',t:'Kleine Übungen, die Verletzungen vorbeugen. Besonders gut vor der Tennissaison.',h:'balance',w:[['circ','deepsq'],'cat',['wrist','calf'],['world','dog']],m:['knee','foot','sho',['back','glute'],['side','stand']],s:['calfw',['pigeon','fig4'],['openbook','thread'],['latch','puppy']]},
+{id:'mob',c:1,n:'Stretch und Reset',k:'Dehnen und Beweglichkeit',t:'Zehn ruhige Dehnungen für Bauch, Flanken, Hüfte und Rücken. Ideal nach dem Studio.',h:'cobra',only:['cat',['ballsit','deepsq'],['dog','thread'],'child','cobra',['hip','pigeon'],['fold','hamch'],['sideball','sidebend'],['chest','openbook'],['twist','fig4']]},
+{id:'wake',c:1,n:'Guten-Morgen-Fluss',k:'Sanft wach werden',t:'Weiche Bewegungen von Kopf bis Fuß. Danach fühlt sich der Tag anders an.',h:'world',only:['tilt','cat','thread','openbook','world','deepsq','circ','sidebend','calfw','latch']},
+{id:'bar',c:2,n:'Stütz und Zug',k:'Stützen, ziehen, halten',t:'Schultern und Core als Einheit. Mit Stange hängst du, ohne Stange ziehst du mit dem Band.',h:'lean',w:[['wrist','cat'],'dog','tilt',['circ','thread']],m:['bar','push',['hollow','roll'],['lsit','dip'],['glute','sho']],s:[['chest','puppy'],'cobra',['hip','pigeon'],'child']},
+{id:'tennis',c:2,n:'Tennis-Core',k:'Drehen, bremsen, stabil stehen',t:'Für Aufschlag, Vorhand und lange Ballwechsel: Kraft aus dem Boden, gebremst vom Rumpf.',h:'chop4',w:['circ',['world','cat'],['ballsit','calf'],'dog'],m:['chop',['side','stand'],['knee','foot'],'wipe',['sho','glute']],s:[['hip','pigeon'],'sidebend',['twist','openbook'],['puppy','calfw']]},
+{id:'tier',c:2,n:'Tierisch stark',k:'Bär, Krabbe und Co.',t:'Bewegungen vom Boden, die du seit dem Kindergarten nicht gemacht hast. Macht Spaß und wirkt.',h:'crab',w:[['wrist','cat'],'world',['deepsq','circ'],'dog'],m:['tier',['roll','slide'],'push',['tier','wand'],['glute','back']],s:['puppy',['pigeon','butter'],['thread','twist'],'child']},
+{id:'hand',c:2,n:'Handstand-Weg',k:'Kopfüber mit der Wand',t:'Du brauchst eine freie Wand. Schultern, Handgelenke und Körperspannung für den Handstand.',h:'wallL',w:['wrist','cat','dog',['circ','thread']],m:['wand','push','hollow',['wand','tier'],['sho','back']],s:['puppy',['chest','openbook'],'cobra','child']},
+{id:'skill',c:2,n:'Skill-Tag',k:'L-Sit, Planche und Hollow',t:'Weniger Schweiß, mehr Können: Hier arbeitest du direkt an den Calisthenics-Skills.',h:'lsitfull',w:[['wrist','cat'],'dog','tilt',['circ','deepsq']],m:['lsit','push',['hollow','roll'],['ball','dip'],['back','wand']],s:[['puppy','latch'],['fold','butter'],'cobra','child']}
 ];
+const CAT=['Core und Kraft','Beweglich und gesund','Spiel und Skills'];
 /* Jahresplan: 13 Blöcke zu vier Wochen, gezählt werden nur Wochen mit Training */
-const Y=[['Fundament','Technik zuerst. Lieber leichter und sauber.',['hollow','flank','mob','ball']],['Langsam ablassen','Lass dir bei jedem Absenken drei Sekunden Zeit.',['ball','pil','flank','mob']],['Halten','Bleib am schwersten Punkt zwei Sekunden stehen.',['hollow','bar','flank','mob']],['Rotation','Dreh aus dem Rumpf, die Hüfte bleibt stabil.',['tennis','flank','ball','mob']],['Stützkraft','Drück den Boden weg, Schultern aktiv.',['bar','skill','hollow','mob']],['Tiefe Mitte','Ausatmen, wenn es schwer wird.',['pil','flank','skill','mob']],['Halbzeit','Wiederhole deinen Core-Test und geh Stufen hoch.',['hollow','tennis','ball','mob']],['L-Sit','Beine aus dem Bauch heben, nicht aus Schwung.',['skill','bar','pil','mob']],['Aufschlagkraft','Zieh explosiv, brems kontrolliert.',['tennis','bar','flank','mob']],['Balance','Einbeinig und auf dem Ball, ganz ruhig.',['ball','tennis','pil','mob']],['Lange Hebel','Arme und Beine weiter weg vom Körper.',['hollow','skill','flank','mob']],['Skill-Block','Übe die Stufe, die dir gerade noch gelingt.',['skill','bar','hollow','mob']],['Finale','Zeig, was du dir in einem Jahr aufgebaut hast.',['skill','tennis','hollow','mob']]];
+const Y=[['Fundament','Technik zuerst. Lieber leichter und sauber.',['hollow','flank','chair','mob','ball']],['Langsam ablassen','Lass dir bei jedem Absenken drei Sekunden Zeit.',['slide','pil','prev','flank','mob']],['Halten','Bleib am schwersten Punkt zwei Sekunden stehen.',['hollow','tier','bar','wake','flank']],['Rotation','Dreh aus dem Rumpf, die Hüfte bleibt stabil.',['tennis','flank','stand','ball','mob']],['Stützkraft','Drück den Boden weg, Schultern aktiv.',['bar','chair','tier','prev','mob']],['Tiefe Mitte','Ausatmen, wenn es schwer wird.',['pil','slide','flank','wake','hollow']],['Halbzeit','Wiederhole deinen Core-Test und geh Stufen hoch.',['hollow','tennis','ball','prev','mob']],['L-Sit','Beine aus dem Bauch heben, nicht aus Schwung.',['skill','chair','flank','stand','mob']],['Aufschlagkraft','Zieh explosiv, brems kontrolliert.',['tennis','prev','bar','slide','wake']],['Kopfüber','Hände spreizen, Boden wegschieben.',['hand','pil','tier','flank','mob']],['Lange Hebel','Arme und Beine weiter weg vom Körper.',['hollow','slide','skill','prev','mob']],['Skill-Block','Übe die Stufe, die dir gerade noch gelingt.',['skill','hand','bar','flank','wake']],['Finale','Zeig, was du dir in einem Jahr aufgebaut hast.',['skill','tennis','tier','hollow','mob']]];
 const Z=[['Einstieg',40,15],['Aufbau',45,10],['Spitze',48,10],['Leicht und testen',30,20]];
 /* Reise: ein Turnier über 156 Einheiten, also ein Jahr mit drei pro Woche */
 const R=[['Qualifikation',8,'Reinkommen und Technik finden'],['Erste Runde',20,'Dead Bug und Seitstütz sauber halten'],['Zweite Runde',36,'Erste Übungen auf Stufe 2'],['Dritte Runde',54,'Tuck Hollow und Stütz auf dem Ball'],['Achtelfinale',76,'Hollow Body Hold und erste Stufe 3'],['Viertelfinale',100,'L-Sit mit einem Bein'],['Halbfinale',126,'Erste Übungen auf Stufe 4'],['Finale',156,'Deine Lieblingsskills auf Stufe 5']],END=156;
@@ -409,7 +502,7 @@ function draw(svg,id,t,plain){
     J.e2=go(J.s2,a[5],27*as);J.h2=go(J.e2,a[6],26*as);J.k2=go(J.p2,a[7],35);J.f2=go(J.k2,a[8],35)};set();
   const w=e.b?[mix(e.at[1],e.b[0],t),mix(e.at[2],e.b[1],t)]:[e.at[1],e.at[2]],o=J[e.at[0]];J.hip=[w[0]-o[0],w[1]-o[1]];set();
   const K=e.K||{};if(K.foot)[J.knee,J.foot]=reach(J.p1,K.foot,t,35,35);const f2=K.foot2===undefined?(e.A.length<9?K.foot:0):K.foot2;if(f2)[J.k2,J.f2]=reach(J.p2,f2,t,35,35);if(e.hip2)[J.e2,J.h2]=reach(J.s2,[...go(J.p2,a[0],7),1],t,24,24);
-  if(K.hand)[J.elbow,J.hand]=[J.e2,J.h2]=reach(J.s1,K.hand,t,27,26);
+  if(K.hand){const h=reach(J.s1,K.hand,t,27,26);[J.elbow,J.hand]=h;if(K.hand2===undefined)[J.e2,J.h2]=h}if(K.hand2)[J.e2,J.h2]=reach(J.s2,K.hand2,t,27,26);
   const m=go([(J.hip[0]+J.sho[0])/2,(J.hip[1]+J.sho[1])/2],a[0]-90,c*1.8);
   if(!e.top&&!e.big&&!e.bar&&J.head[1]>139){const dy=Math.max(-19,Math.min(19,J.sho[1]-139)),dx=Math.sqrt(400-dy*dy)*(J.head[0]<J.sho[0]?-1:1);J.head=[J.sho[0]+dx,J.sho[1]-dy]}
   /* Szene */
@@ -419,6 +512,9 @@ function draw(svg,id,t,plain){
    `<rect x="${x0}" y="${g}" width="${W}" height="${y1-g}" fill="#b8431d"/><path d="M${x0} ${g+1}h${W}" stroke="#fff" stroke-width="2.500"/>`+
    (e.big||e.bar?'':`<rect x="22" y="149" width="192" height="5" rx="2.500" fill="#3fb0bd"/><rect x="22" y="152" width="192" height="3" rx="1.500" fill="#1f7f8c"/>`);
   if(e.bar)s+=`<rect x="${x0}" y="${y0}" width="${56-x0}" height="${g-y0}" fill="#d9e4e4"/><path d="M56 ${y0}V${g}" stroke="#a9bfc2" stroke-width="4"/><path d="M56 -3H110" stroke="#5d7b82" stroke-width="5"/>`;
+  if(e.wall){const R=e.wall>100;s+=`<rect x="${R?e.wall:x0}" y="${y0}" width="${R?x0+W-e.wall:e.wall-x0}" height="${g-y0}" fill="#d9e4e4"/><path d="M${e.wall} ${y0}V${g}" stroke="#a9bfc2" stroke-width="4"/>`}
+  if(e.chair){const [c,d]=e.chair,b=d>0?c+34:c;s+=`<g stroke="#d8b98a" stroke-width="5" stroke-linecap="round" fill="none"><path d="M${c+2} 117V147M${c+32} 117V147" stroke="#b08f5e"/><path d="M${c} 115H${c+34}"/><path d="M${b} 115V74"/></g>`}
+  const tw=e.towel&&(e.towel=='under'?[J.foot[0]+3,149]:[J[e.towel][0]+(e.towel=='foot'?-1:0),148.5]);if(tw)s+=`<rect x="${n1(tw[0]-15)}" y="${tw[1]-(e.towel=='under'?3:1)}" width="30" height="${e.towel=='under'?5:4}" rx="2" fill="#ff86a5"/>`;
   if(e.block)s+='<path d="M97 149h26M102 149v-11h16v11" fill="none" stroke="#dfe8e9" stroke-width="4" stroke-linejoin="round"/>';
   let b='';if(e.ball){const sm=e.any&&!gear('ball')&&gear('mini'),r=sm?11:26,p=Array.isArray(e.ball)?[mix(...e.ball,t),124]:e.ball=='hip'?[J.hip[0],J.hip[1]+34]:go(J[e.ball],e.ball=='hand'?a[2]:a[4],e.ball=='hand'?r-4:14);
     b=`<g transform="translate(${n1(p[0])} ${n1(p[1])}) rotate(${n1(p[0]*2.2)}) scale(${r/26})"><circle r="26" fill="${sm?'#ef8f5b':'#e6f03c'}"/><path d="M-26 0Q0 -13 26 0M-26 0Q0 13 26 0" fill="none" stroke="#0b2c35" stroke-opacity=".22" stroke-width="2"/></g>${sm?'':`<ellipse cx="${n1(p[0]-9)}" cy="${n1(p[1]-11)}" rx="7" ry="4" fill="#fff" fill-opacity=".55" transform="rotate(-38 ${n1(p[0]-9)} ${n1(p[1]-11)})"/>`}`}
@@ -432,12 +528,12 @@ function draw(svg,id,t,plain){
   const bow=(p)=>go(p,a[0]-90,c*1.8),mid=(p,q)=>bow([(p[0]+q[0])/2,(p[1]+q[1])/2]).map(n1);
   const torso=fv?`<path d="M${J.s2.map(n1)}Q${mid(J.s2,J.p2)} ${J.p2.map(n1)}L${J.p1.map(n1)}Q${mid(J.s1,J.p1)} ${J.s1.map(n1)}Z" fill="${near}" stroke="${near}" stroke-width="9" stroke-linejoin="round"/>`:`<path d="M${J.hip.map(n1)}Q${m.map(n1)} ${J.sho.map(n1)}" fill="none" stroke="${near}" stroke-width="17" stroke-linecap="round"/>`,arm=[J.s1,J.elbow,J.hand],
   ff=e.face??e.f,ha=Math.abs(J.head[0]-J.sho[0])+Math.abs(J.head[1]-J.sho[1])?ang(J.sho,J.head):a[0],hair='#e0673c',ink='#0b2c35',
-  head=`<g transform="translate(${J.head.map(n1).join(' ')}) rotate(${n1(90-ha)}) scale(${ff||1} 1)"><circle r="10.200" fill="${near}"/>`+(ff?`<ellipse cx="5.600" cy="-1.500" rx="1.900" ry="2.700" fill="${ink}"/>`:`<ellipse cx="-3.800" cy="-1" rx="1.900" ry="2.700" fill="${ink}"/><ellipse cx="3.800" cy="-1" rx="1.900" ry="2.700" fill="${ink}"/>`)+'</g>';
+  head=`<g transform="translate(${J.head.map(n1).join(' ')}) rotate(${n1(90-ha)}) scale(${ff||1} 1)"><circle r="10.200" fill="${near}"/>`+(ff?`<ellipse cx="5.600" cy="-1.500" rx="1.900" ry="2.700" fill="${ink}"/>`:e.back?'':`<ellipse cx="-3.800" cy="-1" rx="1.900" ry="2.700" fill="${ink}"/><ellipse cx="3.800" cy="-1" rx="1.900" ry="2.700" fill="${ink}"/>`)+'</g>';
   if(svg.dataset.vb!=vb){svg.setAttribute('viewBox',vb);svg.dataset.vb=vb}
   svg.innerHTML=s+(front?'':b)+(fv?'':line([J.s2,J.e2,J.h2],far,9))+leg('p2','k2','f2',far,11,e.ft2||e.ft)+rg+torso+(fv&&!e.low?line([J.p1,pt('p1','knee',.02)],edge,.1):'')+leg('p1','knee','foot',near,fv?11:12,e.ft)+(fv?line([J.p2,pt('p2','k2',.45)],hair,12.5):'')+line([J.p1,pt('p1','knee',.45)],hair,fv?12.5:15)+(fv?line([J.p1,J.p2],hair,12.5)+line([J.s2,J.e2,J.h2],edge,12)+line([J.s2,J.e2,J.h2],far,9):'')+(e.bar?`<circle cx="110" cy="-3" r="5" fill="#0b2c35"/>`:'')+(front?b:'')+bn+line(arm,edge,12.5)+line(arm,near,9.5)+head+small;
   return J}
 /* Speicher: Browser zuerst, dazu die private Datenbank der Seite, damit es auf allen Geräten gleich ist */
-let st={lv:{},goal:3,t:0,snd:true,voice:true,gear:{ball:1,bar:0,grip:1,band:1,ring:1,mini:1}},log=[],tests=[],sport=[],pend=[],db=null,base='';
+let st={lv:{},goal:3,t:0,snd:true,voice:true,gear:{ball:1,bar:0,grip:1,band:1,ring:1,mini:1,chair:1,towel:1}},log=[],tests=[],sport=[],pend=[],db=null,base='';
 const take=v=>{st={...st,...v,lv:{...v.lv},ld:{...v.ld},gear:{...st.gear,...v.gear}}};
 try{const o=JSON.parse(localStorage.corecourt||'null');if(o){take(o.st);log=o.log||[];tests=o.tests||[];sport=o.sport||[];pend=o.pend||[]}}catch{}
 const keep=()=>{try{localStorage.corecourt=JSON.stringify({st,log,tests,sport,pend})}catch{}};
@@ -448,7 +544,7 @@ const sync=async()=>{try{
   if(!self.coreStore&&!self.claude?.use)return;const [d,u]=await(self.coreStore?coreStore():Promise.all([claude.use('db'),claude.use('user')]));if(!d||!u)return;
   const id=await u.id();if(!id)return;base='data/users/'+id;
   const q=await d.collection(base).get();if(q.metadata?.fromCache){db=d;return}db=d;
-  let rT=0;const r=[],rt=[],rs=[];for(const x of q.docs){const v=x.data();if(x.id=='settings'){rT=v.t||0;if((v.t||0)>st.t)take(v)}else if(v&&v.d&&A.some(z=>z[0]==v.a))rs.push({id:x.id,d:+v.d,a:v.a});else if(v&&v.d&&T.some(z=>z.k==v.k))rt.push({id:x.id,d:+v.d,k:v.k,sec:+v.sec||0});else if(v&&v.d&&S.some(z=>z.id==v.s))r.push({id:x.id,d:+v.d,s:v.s,min:+v.min||0})}
+  let rT=0;const r=[],rt=[],rs=[];for(const x of q.docs){const v=x.data();if(x.id=='settings'){rT=v.t||0;if((v.t||0)>st.t)take(v)}else if(v&&v.d&&A.some(z=>z[0]==v.a))rs.push({id:x.id,d:+v.d,a:v.a});else if(v&&v.d&&T.some(z=>z.k==v.k))rt.push({id:x.id,d:+v.d,k:v.k,sec:+v.sec||0});else if(v&&v.d&&S.some(z=>z.id==v.s))r.push({id:x.id,d:+v.d,s:v.s,min:+v.min||0,c:typeof v.c=='string'?v.c:''})}
   log=[...r,...log.filter(l=>pend.includes(l.id)&&!r.some(z=>z.id==l.id))].sort((a,b)=>a.d-b.d);
   sport=[...rs,...sport.filter(l=>pend.includes(l.id)&&!rs.some(z=>z.id==l.id))].sort((a,b)=>a.d-b.d);
   tests=[...rt,...tests.filter(l=>pend.includes(l.id)&&!rt.some(z=>z.id==l.id))].sort((a,b)=>a.d-b.d);
@@ -457,10 +553,15 @@ const sync=async()=>{try{
 /* Material: fehlt etwas, rückt eine Ersatzübung nach */
 gear=g=>g=='mat'||!!st.gear[g];
 const ok=id=>{const e=X[id];return !e.g||(e.any?e.g.some(gear):e.g.every(gear))};
-const spare=['tuckup','climb','shtap','russ','legdown','bridge1','bridge','deadbug'];
+const spare=['tuckup','climb','shtap','russ','legdown','bridge1','bridge','deadbug','bear','rollup','superpull','sidebend','calf','cobra','wallangel'];
 const choose=(ids)=>{const u=[];for(const id of ids)u.push([id,...(X[id].alt||[]),...spare].find(x=>ok(x)&&!u.includes(x)&&(x==id||!ids.includes(x)))||id);return u};
 const lv=c=>Math.min(4,Math.max(0,st.lv[c]|0)),cur=c=>C[c][2][lv(c)];
-const parts=s=>s.only?{o:choose(s.only)}:{w:choose(s.w),m:choose(s.m.map(cur)),s:choose(s.s)};
+const runs=s=>log.filter(l=>l.s==s.id).length,turn=(l,k)=>{const u=[];l.forEach((v,i)=>{const o=Array.isArray(v)?v:[v];u.push([...o.slice((k+i)%o.length),...o].find(x=>!u.includes(x))||o[0])});return u};
+const chains=(s,k=runs(s))=>turn(s.m,k);
+/* Joker: in Runde zwei kommt zum Schluss eine Überraschung aus einer Reihe, die heute sonst nicht dran ist */
+const JK=['tier','roll','stand','foot','sho','knee','chair','slide','dip','side','glute'];
+const joker=(s,k,used)=>{const o=JK.filter(c=>!chains(s,k).includes(c)),n=(k*5+S.indexOf(s)*3)%o.length;for(let i=0;i<o.length;i++){const x=cur(o[(n+i)%o.length]);if(ok(x)&&!used.includes(x))return x}return used[4]};
+const parts=(s,k=runs(s))=>{if(s.only)return{o:choose(turn(s.only,k))};const m=choose(chains(s,k).map(cur));return{w:choose(turn(s.w,k)),m,j:joker(s,k,m),s:choose(turn(s.s,k))}};
 const needs=s=>{const p=parts(s),z=new Set(['mat']);Object.values(p).flat().forEach(i=>{const e=X[i];if(e.g)e.any?z.add(e.g.find(gear)):e.g.forEach(g=>z.add(g));if(e.opt&&gear(e.opt))z.add(e.opt)});return Object.keys(G).filter(g=>z.has(g))};
 const monday=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-(x.getDay()+6)%7);return x};
 const now=()=>{const m=+monday(Date.now()),w=new Set(log.map(l=>+monday(l.d)).filter(x=>x<m)).size%52;return[w>>2,w%4]};
@@ -470,9 +571,9 @@ const inWeek=m=>{const e=new Date(m);e.setDate(e.getDate()+7);return log.filter(
 function streak(){let m=monday(Date.now()),n=inWeek(m).length>=st.goal?1:0;for(;;){m.setDate(m.getDate()-7);if(inWeek(m).length<st.goal)return n;n++}}
 const M=[['1','Erste Einheit',()=>log.length>=1],['5','Fünf Einheiten',()=>log.length>=5],['10','Zehn Einheiten',()=>log.length>=10],['25','25 Einheiten',()=>log.length>=25],['50','50 Einheiten',()=>log.length>=50],['100','100 Einheiten',()=>log.length>=100],['156','Ein ganzes Trainingsjahr',()=>log.length>=END],['W','Wochenziel erreicht',()=>log.some(l=>inWeek(monday(l.d)).length>=st.goal)],[S.length+'×','Alle Einheiten probiert',()=>new Set(log.map(l=>l.s)).size>=S.length],['S3','Eine Übung auf Stufe 3',()=>Object.keys(C).some(c=>lv(c)>=2)],['S5','Eine Übung auf Stufe 5',()=>Object.keys(C).some(c=>lv(c)==4)]];
 const medal=(t,on)=>`<svg viewBox="0 0 76 88" aria-hidden="true"><path d="M22 0h14l6 34H28zM54 0H40l-6 34h14z" fill="${on?'#d5663e':'#46707a'}"/><circle cx="38" cy="56" r="29" fill="${on?'#e6f03c':'#46707a'}"/><circle cx="38" cy="56" r="23" fill="none" stroke="${on?'#a9b31c':'#6b909a'}" stroke-width="2"/><text x="38" y="66" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="28" fill="${on?'#0b2c35':'#a9c4c9'}">${t}</text></svg>`;
-const times=c=>log.filter(l=>l.d>(st.ld?.[c]||0)&&S.find(z=>z.id==l.s)?.m?.includes(c)).length;
+const times=c=>log.filter(l=>l.d>(st.ld?.[c]||0)&&(l.c?l.c.split(','):(S.find(z=>z.id==l.s)?.m||[]).flat()).includes(c)).length;
 const stepper=c=>`<div class="step"><span>Stufe ${lv(c)+1} von 5${lv(c)<4&&times(c)>=6?`<br><b>${times(c)}-mal trainiert, probier Stufe ${lv(c)+2}</b>`:''}</span><button data-c="${c}" data-d="-1" ${lv(c)?'':'disabled'}>Leichter</button><button data-c="${c}" data-d="1" ${lv(c)<4?'':'disabled'}>Schwerer</button></div>`;
-const PRE=[['Wohnzimmer',{ball:1,bar:0,grip:1,band:1,ring:1,mini:1}],['Mit Stange',{ball:1,bar:1,grip:1,band:1,ring:1,mini:1}],['Nur Matte',{ball:0,bar:0,grip:0,band:0,ring:0,mini:0}]];
+const PRE=[['Wohnzimmer',{ball:1,bar:0,grip:1,band:1,ring:1,mini:1,chair:1,towel:1}],['Mit Stange',{ball:1,bar:1,grip:1,band:1,ring:1,mini:1,chair:1,towel:1}],['Matte + Stuhl',{ball:0,bar:0,grip:0,band:0,ring:0,mini:0,chair:1,towel:0}]];
 const chips=s=>needs(s).map(g=>`<span>${ico(g)}${G[g][0]}</span>`).join('');
 /* Anderer Sport: je Tag und Sportart höchstens ein Eintrag */
 const A=[['gym','Studio','<path d="M3 16h26M8 9v14M24 9v14M4 12v8M28 12v8"/>'],['racket','Padel, Tennis','<ellipse cx="13" cy="12" rx="8" ry="9.500"/><path d="M17.500 20L23 29M8 9h10M8 15h10M13 4v16"/><circle cx="26" cy="9" r="2.500" fill="currentColor"/>'],['run','Joggen','<circle cx="20" cy="5" r="2.800" fill="currentColor"/><path d="M9 12l6-3 4 4 5 1M17 10l-4 9 6 3-1 7M13 19l-2 4H5"/>'],['bike','Rad','<circle cx="8" cy="21" r="6"/><circle cx="24" cy="21" r="6"/><path d="M8 21l5-10h8l3 10M13 11l4 10h-9M17 21l4-10M11 8h4M21 11V7h3"/>']];
@@ -513,14 +614,14 @@ function trip(){
   $('his').innerHTML=all2.length?all2.map(l=>`<li><b>${l.a?A.find(q=>q[0]==l.a)[1]:S.find(z=>z.id==l.s)?.n||''}</b><span>${dat(l.d,{weekday:'short',day:'numeric',month:'short'})}${l.a?'':`, ${l.min} Min.`}</span><button data-x="${l.id}">Löschen</button></li>`).join(''):'<li><span>Nach deiner ersten Einheit steht hier der erste Eintrag.</span></li>';
 }
 /* Übungen: Skills als Weg über die fünf Stufen, darunter die ganze Sammlung */
-const SK=[['L-Sit','lsit',3],['Froschstand','push',2],['Tuck Planche','push',4],['V-Up','hollow',4],['Toes to Bar','bar',3],['Pike auf dem Ball','ball',2]];
-const F=[['Bauch',['hollow','plank','lsit','ball','bar','ring','mini'],['tuckup','legdown','climb','shtap','bandbike','hollowpull']],['Seite und Rotation',['side','wipe','chop'],['russ']],['Rücken und Hüfte',['back','glute'],['bridge1','bandrow']],['Stützen',['push','plank'],['shtap','climb']],['Dehnen und Aufwärmen',[],['tilt','cat','ballsit','circ','dog','cobra','child','hip','fold','sideball','sidebend','chest','puppy','twist']]];
+const SK=[['L-Sit','lsit',3],['Froschstand','push',2],['V-Up','hollow',4],['Handstand','wand',3],['Dragon Flag','roll',4],['Pistol Squat','knee',4],['Tuck Planche','push',4],['Toes to Bar','bar',3],['Pike am Ball','ball',2]];
+const F=[['Bauch',['hollow','plank','chair','slide','roll','lsit','ball','ring','mini','bar'],['tuckup','legdown','climb','bandbike','hollowpull']],['Seite',['side','wipe','chop','stand'],['russ']],['Rücken',['back','glute','sho'],['bridge1','bandrow']],['Stützen',['push','dip','tier','wand'],['shtap']],['Prävention',['knee','foot','sho','back'],['bridge1']],['Dehnen',[],['tilt','cat','thread','openbook','world','wrist','circ','deepsq','ballsit','dog','cobra','child','puppy','hip','quad','pigeon','fig4','butter','fold','hamch','calfw','latch','twist','sidebend','sideball','chest']]];
 let fi=0,ex=null,exB='';
 const tile=(id,sub='',me)=>`<button class="tile${me?' me':''}" data-ex="${id}"><svg class="fig" data-f="${id}" aria-hidden="true"></svg><span>${X[id].n}${sub?`<small>${sub}</small>`:''}</span></button>`;
-function lib(){const k=SK[Math.min(SK.length-1,Math.max(0,st.skill|0))],[n,c,z]=k,l=lv(c);
+function lib(){$('libT').textContent=`Alle ${Object.keys(X).length} Übungen`;const k=SK[Math.min(SK.length-1,Math.max(0,st.skill|0))],[n,c,z]=k,l=lv(c);
   $('sk').innerHTML=SK.map((q,i)=>`<button data-sk="${i}" aria-pressed="${q==k}">${q[0]}</button>`).join('');
   $('way').innerHTML=C[c][2].slice(0,z+1).map((id,i)=>`<li class="${i<l?'ok':i==l?'me':''}"><i>${i<l?'✓':i+1}</i><button data-ex="${id}">${X[id].n}<small>${i<l?'Geschafft':i==l?(i==z?'Dein Ziel, hier übst du gerade':'Hier bist du gerade'):i==z?'Dein Ziel':'Kommt später'}</small></button></li>`).join('');
-  const f=S.filter(q=>q.m?.includes(c)),t=f.find(q=>q.id=='skill')||f[0];$('skGo').dataset.go=S.indexOf(t);$('skGo').textContent=`Dafür trainieren: ${t.n}`;
+  const f=S.filter(q=>q.m?.flat().includes(c)),t=f.find(q=>q.m.includes(c)&&q.c==2)||f.find(q=>q.m.includes(c))||f[0];$('skGo').dataset.go=S.indexOf(t);$('skGo').textContent=`Dafür trainieren: ${t.n}`;
   $('fl').innerHTML=F.map((q,i)=>`<button data-fl="${i}" aria-pressed="${i==fi}">${q[0]}</button>`).join('');
   const [,cs,more]=F[fi];
   $('lib').innerHTML=cs.map(c=>`<div class="grp"><h3>${C[c][0]}</h3><p>${C[c][1]}</p><div class="lane">${C[c][2].map((id,i)=>tile(id,i==lv(c)?'Deine Stufe '+(i+1):'Stufe '+(i+1),i==lv(c))).join('')}</div></div>`).join('')+`<div class="grp">${cs.length?'<h3>Weitere Übungen</h3><p>Springen ein, wenn Material fehlt.</p>':''}<div class="${cs.length?'lane':'tiles'}">${more.map(id=>tile(id)).join('')}</div></div>`;
@@ -540,10 +641,12 @@ function home(){
   const left=st.goal-w.length;$('week').setAttribute('aria-label',`${w.length} Einheiten diese Woche`);$('weekTxt').textContent=left>0?`Noch ${left} bis zum Wochenziel`:'Wochenziel erreicht';
   $('pre').innerHTML=PRE.map((q,i)=>`<button data-p="${i}" aria-pressed="${Object.keys(q[1]).every(k=>!!q[1][k]==!!st.gear[k])}">${q[0]}</button>`).join('');
   $('gear').innerHTML=Object.keys(G).filter(k=>k!='mat').map(k=>`<button data-k="${k}" aria-pressed="${gear(k)}">${ico(k)}<span>${G[k][0].replace('zugstange','zug&shy;stange').replace('stützgriffe','stütz&shy;griffe').replace('standsband','stands&shy;band')}</span></button>`).join('');
-  $('pick').innerHTML=S.map((x,i)=>`<button data-i="${i}" aria-pressed="${i==sel.i}"><svg class="fig" data-f="${x.h}" aria-hidden="true"></svg><div><b>${x.n}</b><small>${x.k}<br>${needs(x).map(g=>G[g][0]).join(', ')}</small></div></button>`).join('');
+  const sc=[...document.querySelectorAll('#pick .lane')].map(q=>q.scrollLeft);
+  $('pick').innerHTML=CAT.map((q,c)=>`<h3>${q}</h3><div class="lane">${S.map((x,i)=>x.c!=c?'':`<button class="tile" data-i="${i}" aria-pressed="${i==sel.i}"><svg class="fig" data-f="${x.h}" aria-hidden="true"></svg><span><b>${x.n}</b><small>${x.k}</small></span></button>`).join('')}</div>`).join('');
+  document.querySelectorAll('#pick .lane').forEach((q,i)=>{if(sc[i]!=null)q.scrollLeft=sc[i]});
   const row=(ids,sec)=>`<ul class="mini">${ids.map(i=>`<li>${X[i].n}<span>${sec} Sek.</span></li>`).join('')}</ul>`;
-  $('mainT').textContent=s.only?'Zehn Dehnungen':'Hauptteil';$('mainS').textContent=s.only?'Je 75 Sekunden, bei einseitigen Übungen Seitenwechsel zur Halbzeit.':`Zwei Runden, je ${Z[now()[1]][1]} Sekunden Arbeit und ${Z[now()[1]][2]} Sekunden Pause.`;
-  $('exs').innerHTML=(p.o||p.m).map((id,i)=>tile(id,!p.o&&cur(s.m[i])!=id?'Ersatz':p.o?'':`Stufe ${lv(s.m[i])+1}`)).join('');
+  $('mainT').textContent=s.only?'Zehn Dehnungen':'Hauptteil';$('mainS').textContent=s.only?'Je 75 Sekunden, bei einseitigen Übungen Seitenwechsel zur Halbzeit.':`Zwei Runden, je ${Z[now()[1]][1]} Sekunden Arbeit und ${Z[now()[1]][2]} Sekunden Pause. Jedes Mal etwas anders gemischt.`;
+  const ch=p.o?[]:chains(s);$('exs').innerHTML=(p.o||p.m).map((id,i)=>tile(id,!p.o&&cur(ch[i])!=id?'Ersatz':p.o?'':`Stufe ${lv(ch[i])+1}`)).join('')+(p.j?tile(p.j,'Joker in Runde zwei'):'');
   document.querySelector('.more').hidden=!!s.only;$('side').innerHTML=s.only?'':`<h3>Aufwärmen, je 30 Sekunden</h3><div class="tiles">${p.w.map(x=>tile(x)).join('')}</div><h3>Stretching, je 40 Sekunden</h3><div class="tiles">${p.s.map(x=>tile(x)).join('')}</div>`;
   $('vT').querySelectorAll('[data-f]').forEach(v=>draw(v,v.dataset.f,1));
   $('medals').innerHTML=M.map(q=>{const on=q[2]();return `<div class="${on?'':'no'}">${medal(q[0],on)}${q[1]}</div>`}).join('');
@@ -553,7 +656,7 @@ function home(){
 /* Ablauf: jeder Block hat eine kurze Vorbereitung und die Arbeitszeit */
 function plan(s){const o=[],p=parts(s),[,wk,ps]=Z[now()[1]],add=(id,r,w,l,c)=>o.push({id,sec:r,rest:1,l},{id,sec:w,l,c});
   if(p.o)p.o.forEach(i=>add(i,10,75,'Dehnen'));
-  else{p.w.forEach(i=>add(i,8,30,'Aufwärmen'));for(const r of [1,2])p.m.forEach((i,j)=>add(i,ps,wk,`Runde ${r} von 2`,s.m[j]));p.s.forEach(i=>add(i,8,40,'Stretching'))}
+  else{p.w.forEach(i=>add(i,8,30,'Aufwärmen'));const ch=chains(s);for(const r of [1,2])p.m.forEach((i,j)=>r==2&&j==4?add(p.j,ps,wk,'Joker, die Überraschung zum Schluss',Object.keys(C).find(c=>C[c][2].includes(p.j))):add(i,ps,wk,`Runde ${r} von 2`,ch[j]));p.s.forEach(i=>add(i,8,40,'Stretching'))}
   return o}
 /* Ton: selbst erzeugte Klänge als Audioelemente, die laufen auch neben dem Stummschalter vieler iPhones; WebAudio als Ersatz */
 const RATE=22050;let snd=null,ac=null,tts=null;
@@ -581,7 +684,7 @@ const hush=()=>{if(!run&&!rl)hold();try{tts?.stop()}catch{}try{speechSynthesis.c
 const cheer=['Stark, Halbzeit!','Spannung halten!','Weiteratmen, das sitzt.','Genau hier wirst du stärker.','Sauber bleiben, gleich geschafft.'];
 let lock=null,lastId='',won=[];
 const lockBody=v=>document.body.style.overflow=v?'hidden':'';
-function prep(){const s=S[sel.i],nd=needs(s),at={mat:'Oder ein dicker Teppich',ball:'Fest aufgepumpt',bar:'Sitz prüfen, Rücken zur Wand',grip:'Rutschfest aufstellen',band:'Kurz auf Risse prüfen',ring:'Für Knie und Knöchel',mini:'Nur halb aufgepumpt'};
+function prep(){const s=S[sel.i],nd=needs(s),at={mat:'Oder ein dicker Teppich',ball:'Fest aufgepumpt',bar:'Sitz prüfen, Rücken zur Wand',grip:'Rutschfest aufstellen',band:'Kurz auf Risse prüfen',ring:'Für Knie und Knöchel',mini:'Nur halb aufgepumpt',chair:'Stabil, gegen die Wand',towel:'Für glatten Boden'};
   $('prepS').textContent=`${s.n}. ${nd.length>1?'Mehr brauchst du nicht':'Du brauchst nur eine Matte'}, dazu etwa zwei Meter Platz.`;
   $('items').innerHTML=nd.map(g=>`<div>${ico(g)}<span>${G[g][0]}<small>${at[g]}</small></span></div>`).join('');
   $('prep').hidden=false;$('prep').scrollTop=0;lockBody(1);$('begin').focus({preventScroll:true})}
@@ -603,18 +706,18 @@ function move(){if(run.i+1>=run.p.length)return finish();run.i++;phase()}
 function skip(d){if(!run)return;const b=run.i>>1;if(d>0){if(b+1>=run.p.length/2)return finish();run.i=2*b+2}else run.i=run.p[run.i].rest?Math.max(0,2*b-2):2*b;phase()}
 function toggle(v){if(!run)return;run.on=v??!run.on;run.last=performance.now();if(!run.on)hush();paint()}
 function shut(){$('player').hidden=true;$('ask').hidden=true;lockBody(0);try{lock?.release()}catch{}hush();run=null}
-function finish(){const {s,worked}=run,min=Math.round(worked/60);shut();lastId='';
+function finish(){const {s,worked}=run,ch=s.only?[]:chains(s),pm=s.only?[]:parts(s).m,min=Math.round(worked/60);shut();lastId='';
   if(worked<300){home();return}
-  const had=M.map(q=>q[2]()),l={id:'l'+Date.now().toString(36),d:Date.now(),s:s.id,min};log.push(l);pend.push(l.id);lastId=l.id;keep();flush();
+  const had=M.map(q=>q[2]()),l={id:'l'+Date.now().toString(36),d:Date.now(),s:s.id,min,c:ch.join()};log.push(l);pend.push(l.id);lastId=l.id;keep();flush();
   const n=log.length,left=st.goal-inWeek(monday(Date.now())).length;won=M.filter((q,i)=>!had[i]&&q[2]());
   $('dMed').innerHTML=medal(won[0]?won[0][0]:n,true)+`<p style="font-weight:600">${won[0]?`Neue Medaille: ${won.map(q=>q[1]).join(', ')}`:`Einheit Nummer ${n}`}</p>`;
   $('dT').textContent=n==1?'Der Anfang ist gemacht':['Spiel, Satz, Core!','Starke Einheit!','Wieder stabiler!'][n%3];
   $('dS').textContent=`${min} Minuten ${s.n}. ${left>0?`Noch ${left} bis zum Wochenziel.`:'Dein Wochenziel steht.'}`;
   $('dProg').firstChild.style.width=pct()+'%';$('dR').textContent=R.some(q=>q[1]==n)?`${R.find(q=>q[1]==n)[0]} geschafft! ${nextTxt()}`:nextTxt();
-  $('rate').parentNode.hidden=!!s.only;$('rate').dataset.s=s.id;rate();$('done').hidden=false;lockBody(1);
+  $('rate').parentNode.hidden=!!s.only;$('rate').dataset.c=ch.join();$('rate').dataset.m=pm.join();rate();$('done').hidden=false;lockBody(1);
   if(!calm)for(let i=0;i<46;i++){const q=document.createElement('i');q.className='cf';q.style.cssText=`left:${Math.random()*100}%;background:${['#e6f03c','#d5663e','#fff','#3fb0bd'][i%4]};--x:${Math.random()*160-80}px;animation-delay:${Math.random()*1.2}s`;q.onanimationend=()=>q.remove();$('done').append(q)}
   sel.i=nextI();sel.touched=false;play('win');setTimeout(()=>say('Geschafft. Stark gemacht!'),1300);home();$('done').scrollTop=0;$('close').focus({preventScroll:true})}
-function rate(){const s=S.find(x=>x.id==$('rate').dataset.s);if(!s||s.only){$('rate').innerHTML='';return}$('rate').innerHTML=s.m.map((c,i)=>`<div class="ex"><h3>${X[parts(s).m[i]].n}</h3>${stepper(c)}</div>`).join('')}
+function rate(){const c=$('rate').dataset.c;$('rate').innerHTML=c?c.split(',').map((q,i)=>`<div class="ex"><h3>${ok(cur(q))?X[cur(q)].n:X[$('rate').dataset.m.split(',')[i]].n}</h3>${stepper(q)}</div>`).join(''):''}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const {i,c,d,g,k,p,v,t,x,a,ex:xe,sk,fl,go:gg}=b.dataset;
   if(xe){const inn=b.closest('#lvs');exB=inn?exB:b.dataset.ex;show(xe);if(inn)$('lvs').querySelector(`[data-ex=${xe}]`).focus()}
   if(sk){st.skill=+sk;saveSt();lib();$('sk').children[sk].focus()}
@@ -624,7 +727,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(v){try{location.hash=v}catch{}}
   if(t)test(t);
   if(x){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Wirklich löschen?';return}drop(x)}
-  if(i){sel.i=+i;sel.touched=true;const up=b.closest('#spT');home();up?prep():$('pick').children[i].focus()}
+  if(i){sel.i=+i;sel.touched=true;const up=b.closest('#spT');home();up?prep():$('pick').querySelector(`[data-i="${i}"]`).focus({preventScroll:true})}
   if(k){st.gear={...st.gear,[k]:gear(k)?0:1};saveSt();home();$('gear').querySelector(`[data-k=${k}]`).focus()}
   if(p){st.gear={...PRE[p][1]};saveSt();home();$('pre').children[p].focus()}
   if(c){st.lv={...st.lv,[c]:lv(c)+ +d};st.ld={...st.ld,[c]:Date.now()};saveSt();const box=b.closest('#rate')?'rate':'exs';home();rate();const q=[...$(box).querySelectorAll(`[data-c=${c}]`)];(q.find(x=>x.dataset.d==d&&!x.disabled)||q.find(x=>!x.disabled))?.focus()}
@@ -636,7 +739,7 @@ for(const [id,d] of [['prev',-1],['next',1]]){const b=$(id);let h=0;const up=()=
   b.addEventListener('keydown',e=>{if((e.key==' '||e.key=='Enter')&&!e.repeat){e.preventDefault();dn()}});b.addEventListener('contextmenu',e=>e.preventDefault())}
 $('start').onclick=prep;$('pBack').onclick=()=>{$('prep').hidden=true;lockBody(0);hush()};$('begin').onclick=()=>{hush();unlock();reel()};$('direct').onclick=()=>{hush();unlock();open(S[sel.i])};
 /* Schnelldurchlauf: jede Übung fliegt kurz ein, danach stehen alle auf einem Blatt */
-function reel(){const p=parts(S[sel.i]),G2=p.o?[['Dehnen',p.o,1100]]:[['Aufwärmen',p.w,950],['Hauptteil, zwei Runden',p.m,1500],['Stretching',p.s,950]];
+function reel(){const p=parts(S[sel.i]),G2=p.o?[['Dehnen',p.o,1100]]:[['Aufwärmen',p.w,950],['Hauptteil, zwei Runden',p.m,1500],['Joker',[p.j],1700],['Stretching',p.s,950]];
   rl={G2,q:G2.flatMap(g=>g[1].map(id=>({id,g:g[0],ms:g[2]}))),i:-1,end:0};$('prep').hidden=true;$('reel').hidden=false;$('reel').scrollTop=0;lockBody(1);
   for(const x of ['sum','rGo','rRe'])$(x).hidden=true;for(const x of ['rP','rL'])$(x).hidden=false;$('rSkip').hidden=false;$('reel').style.background='';
   $('rD').innerHTML=rl.q.map(()=>'<i></i>').join('');say('Das kommt heute.');$('rSkip').focus({preventScroll:true})}
@@ -654,8 +757,8 @@ $('snd').onclick=()=>{const v=!(st.snd||st.voice);st.snd=st.voice=v;if(!v)hush()
 $('mvC').onclick=async()=>{const t=JSON.stringify({core:1,st,log,tests,sport});try{await navigator.clipboard.writeText(t);$('mvM').textContent='Kopiert. Jetzt in der anderen Version auf „Stand einfügen“ tippen.'}catch{$('mvB').hidden=false;$('mvT').value=t;$('mvT').select();$('mvM').textContent='Bitte den markierten Text selbst kopieren.'}};
 $('mvP').onclick=()=>{$('mvB').hidden=false;$('mvT').value='';$('mvT').focus()};
 $('mvO').onclick=()=>{try{const o=JSON.parse($('mvT').value);if(o.core!=1)throw 0;const ok=(l,f)=>(Array.isArray(l)?l:[]).filter(x=>x&&/^[\w-]{1,40}$/.test(x.id)&&+x.d>0&&f(x)),add=(a,b)=>{const n=b.filter(x=>!a.some(y=>y.id==x.id));pend.push(...n.map(x=>x.id));return[...a,...n].sort((p,q)=>p.d-q.d)},n0=log.length+sport.length+tests.length;
-  log=add(log,ok(o.log,x=>S.some(z=>z.id==x.s)).map(x=>({id:x.id,d:+x.d,s:x.s,min:+x.min||0})));tests=add(tests,ok(o.tests,x=>T.some(z=>z.k==x.k)).map(x=>({id:x.id,d:+x.d,k:x.k,sec:+x.sec||0})));sport=add(sport,ok(o.sport,x=>A.some(z=>z[0]==x.a)).map(x=>({id:x.id,d:+x.d,a:x.a})));
-  if(o.st&&n0==0){const v=o.st;take({goal:[2,3,4,5].includes(v.goal)?v.goal:3,lv:Object.fromEntries(Object.keys(C).map(c=>[c,v.lv?.[c]|0])),ld:v.ld||{},gear:Object.fromEntries(Object.keys(G).map(g=>[g,v.gear?.[g]?1:0]))});saveSt()}
+  log=add(log,ok(o.log,x=>S.some(z=>z.id==x.s)).map(x=>({id:x.id,d:+x.d,s:x.s,min:+x.min||0,c:typeof x.c=='string'?x.c:''})));tests=add(tests,ok(o.tests,x=>T.some(z=>z.k==x.k)).map(x=>({id:x.id,d:+x.d,k:x.k,sec:+x.sec||0})));sport=add(sport,ok(o.sport,x=>A.some(z=>z[0]==x.a)).map(x=>({id:x.id,d:+x.d,a:x.a})));
+  if(o.st&&n0==0){const v=o.st;take({goal:[2,3,4,5].includes(v.goal)?v.goal:3,lv:Object.fromEntries(Object.keys(C).map(c=>[c,v.lv?.[c]|0])),ld:v.ld||{},gear:Object.fromEntries(Object.keys(G).map(g=>[g,(v.gear?.[g]??1)?1:0]))});saveSt()}
   keep();flush();if(!sel.touched)sel.i=nextI();home();$('mvB').hidden=true;$('mvM').textContent=`Übernommen: ${log.length+sport.length+tests.length-n0} neue Einträge.`}catch{$('mvM').textContent='Das ist kein kopierter Stand aus Core Court.'}};
 $('exX').onclick=()=>{ex=null;$('ex').hidden=true;lockBody(0);[...document.querySelectorAll(`[data-ex="${exB}"]`)].find(q=>q.offsetWidth)?.focus({preventScroll:true})};
 $('exS').onclick=()=>{const c=Object.keys(C).find(c=>C[c][2].includes(ex));st.lv={...st.lv,[c]:C[c][2].indexOf(ex)};st.ld={...st.ld,[c]:Date.now()};saveSt();home();show(ex)};
