@@ -427,11 +427,11 @@ const sync=async()=>{try{
   if(!self.coreStore&&!self.claude?.use)return;const [d,u]=await(self.coreStore?coreStore():Promise.all([claude.use('db'),claude.use('user')]));if(!d||!u)return;
   const id=await u.id();if(!id)return;base='data/users/'+id;
   const q=await d.collection(base).get();if(q.metadata?.fromCache){db=d;return}db=d;
-  const r=[],rt=[],rs=[];for(const x of q.docs){const v=x.data();if(x.id=='settings'){if((v.t||0)>st.t)take(v)}else if(v&&v.d&&A.some(z=>z[0]==v.a))rs.push({id:x.id,d:+v.d,a:v.a});else if(v&&v.d&&T.some(z=>z.k==v.k))rt.push({id:x.id,d:+v.d,k:v.k,sec:+v.sec||0});else if(v&&v.d&&S.some(z=>z.id==v.s))r.push({id:x.id,d:+v.d,s:v.s,min:+v.min||0})}
+  let rT=0;const r=[],rt=[],rs=[];for(const x of q.docs){const v=x.data();if(x.id=='settings'){rT=v.t||0;if((v.t||0)>st.t)take(v)}else if(v&&v.d&&A.some(z=>z[0]==v.a))rs.push({id:x.id,d:+v.d,a:v.a});else if(v&&v.d&&T.some(z=>z.k==v.k))rt.push({id:x.id,d:+v.d,k:v.k,sec:+v.sec||0});else if(v&&v.d&&S.some(z=>z.id==v.s))r.push({id:x.id,d:+v.d,s:v.s,min:+v.min||0})}
   log=[...r,...log.filter(l=>pend.includes(l.id)&&!r.some(z=>z.id==l.id))].sort((a,b)=>a.d-b.d);
   sport=[...rs,...sport.filter(l=>pend.includes(l.id)&&!rs.some(z=>z.id==l.id))].sort((a,b)=>a.d-b.d);
   tests=[...rt,...tests.filter(l=>pend.includes(l.id)&&!rt.some(z=>z.id==l.id))].sort((a,b)=>a.d-b.d);
-  keep();flush();if(!sel.touched)sel.i=nextI();home();sndT()
+  keep();flush();if(st.t>rT)put('settings',{...st});if(!sel.touched)sel.i=nextI();home();sndT()
 }catch{}};sync();self.coreSync=sync;
 /* Material: fehlt etwas, rückt eine Ersatzübung nach */
 gear=g=>g=='mat'||!!st.gear[g];
