@@ -185,9 +185,12 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 .row{display:flex;gap:8px;justify-content:space-between}.row button{padding:0 16px;min-height:48px;background:#062b34}
 #segs{display:flex;gap:3px;margin-top:12px}#segs i{flex:1;height:8px;border-radius:3px;background:#ffffff40;overflow:hidden}#segs b{display:block;height:100%;background:var(--ball);width:0}
 .over>#stage{flex:1 1 170px;min-height:150px;z-index:0;display:grid;place-items:center}#stage svg{width:100%;height:100%;overflow:visible}
-#flash{position:absolute;inset:0;display:grid;place-items:center;font-size:120px;color:var(--ball);opacity:0;pointer-events:none;text-shadow:0 4px 0 #0b2c35}
-#flash.go1{animation:fl .9s ease-out}@keyframes fl{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.08)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.3)}}
-#player.rs #stage rect[fill='#b8431d']{fill:var(--clay)}#player.rs{--clay:#14606f;--deep:#093641}
+#player.rs{--clay:#14606f;--deep:#093641}
+#pause,.hold{transition:background-color .7s ease}#ring{transition:stroke .5s ease}
+#pause::after{content:"";position:absolute;inset:3px;border-radius:50%;border:3px solid var(--ball);opacity:0;pointer-events:none}
+#pause.pu::after{animation:pu 1.1s cubic-bezier(.16,.8,.3,1)}@keyframes pu{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.32)}}
+.inn{animation:inn .6s cubic-bezier(.2,.8,.2,1) both}#pName.inn{animation-delay:.07s}#pCue.inn{animation-delay:.14s}@keyframes inn{from{opacity:0;transform:translateY(16px);filter:blur(5px)}}
+#time.tk{animation:tk .45s cubic-bezier(.2,.9,.3,1)}@keyframes tk{from{transform:scale(1.16);color:var(--ball)}}
 #info{text-align:center;padding-top:10px}
 #phase{font-weight:600;font-size:17px}#pName{font-size:clamp(30px,8vw,42px)}#pCue{margin:5px auto 0;min-height:3em;font-size:17px;max-width:44ch;line-height:1.4}
 .ctl{display:grid;grid-template-columns:1fr 150px 1fr;gap:12px;align-items:center;justify-items:center;margin-top:8px}
@@ -231,7 +234,7 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 <div class="over" id="player" role="dialog" aria-label="Training" hidden>
   <div class="row"><button id="quit">Beenden</button><button id="snd"></button></div>
   <div id="segs"></div>
-  <div id="stage"><svg class="fig" id="pFig" aria-hidden="true"></svg><div id="flash" class="num" aria-hidden="true">Los!</div></div>
+  <div id="stage"><svg class="fig" id="pFig" aria-hidden="true"></svg></div>
   <div id="info"><div id="phase" aria-live="polite"></div><h2 id="pName"></h2><p id="pCue"></p></div>
   <div class="ctl"><button class="hold" id="prev"><span>Zurück<small>halten</small></span></button>
     <button id="pause"><svg viewBox="0 0 164 164" aria-hidden="true"><circle cx="82" cy="82" r="75" stroke="#ffffff30"/><circle id="ring" cx="82" cy="82" r="75" stroke="#e6f03c" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100"/></svg><span id="time" class="num"></span><span id="pTxt"></span></button>
@@ -528,25 +531,33 @@ function draw(svg,id,t,plain){
   const w=e.b?[mix(e.at[1],e.b[0],t),mix(e.at[2],e.b[1],t)]:[e.at[1],e.at[2]],o=J[e.at[0]];J.hip=[w[0]-o[0],w[1]-o[1]];set();
   const K=e.K||{};if(K.foot)[J.knee,J.foot]=reach(J.p1,K.foot,t,35,35);const f2=K.foot2===undefined?(e.A.length<9?K.foot:0):K.foot2;if(f2)[J.k2,J.f2]=reach(J.p2,f2,t,35,35);if(e.hip2)[J.e2,J.h2]=reach(J.s2,[...go(J.p2,a[0],7),1],t,24,24);
   if(K.hand){const h=reach(J.s1,K.hand,t,27,26);[J.elbow,J.hand]=h;if(K.hand2===undefined)[J.e2,J.h2]=h}if(K.hand2)[J.e2,J.h2]=reach(J.s2,K.hand2,t,27,26);
-  const m=go([(J.hip[0]+J.sho[0])/2,(J.hip[1]+J.sho[1])/2],a[0]-90,c*1.8);
+  let m=go([(J.hip[0]+J.sho[0])/2,(J.hip[1]+J.sho[1])/2],a[0]-90,c*1.8);
   if(!e.top&&!e.big&&!e.bar&&J.head[1]>139){const dy=Math.max(-19,Math.min(19,J.sho[1]-139)),dx=Math.sqrt(400-dy*dy)*(J.head[0]<J.sho[0]?-1:1);J.head=[J.sho[0]+dx,J.sho[1]-dy]}
   /* Szene */
   const vb=e.bar?'-40 -28 320 240':e.big?'-40 -72 320 240':e.top?'0 -22 240 180':e.tall?'0 -10 240 180':'10 34 216 132',[vx,vy,vw,vh]=vb.split(' ').map(Number),g=e.bar?196:150,y0=plain?vy:vy-700,x0=plain?vx:vx-900,W=plain?vw:2000,y1=plain?vy+vh:g+900;
-  let s=e.top?`<rect x="${x0}" y="${y0}" width="${W}" height="${y1-y0}" fill="#b8431d"/><rect x="44" y="-18" width="152" height="172" rx="8" fill="#1f7f8c"/><rect x="50" y="-12" width="140" height="160" rx="5" fill="none" stroke="#4fb3bf" stroke-width="1.500"/>`:
+  const T={},tr=svg._t,q0=tr?Math.min(1,(performance.now()-tr.t0)/850):1,q1=tr?Math.min(1,(performance.now()-tr.t0)/1150):1,L=tr&&q0<1&&!tr.same&&!!tr.l.top==!!e.top?tr.l:null,ez=q0<.5?4*q0**3:1-(2-2*q0)**3/2,dy=L?g-L.g:0,gl=(p,q)=>L&&p?[mix(p[0],q[0],ez),mix(p[1]+dy,q[1],ez)]:q,pk=tr&&!tr.same?Math.max(0,ez*2-1):1;
+  if(L){for(const k in J)J[k]=gl(L.J[k],J[k]);m=gl(L.m,m)}
+  if(tr&&q1>=1)svg._t=null;
+  const vb2=L?L.vb.map((v,i)=>mix(v+(i==1?dy:0),[vx,vy,vw,vh][i],ez)):[vx,vy,vw,vh];
+  const fl=svg._c||'#b8431d',R0=(q1<.5?2*q1*q1:1-(2-2*q1)**2/2)*470,cx=vx+vw/2,wave=q1<1&&tr.c0!=fl?(e.top?`<circle cx="120" cy="68" r="${n1(R0)}" fill="${fl}"/>`:[[1.3,.2],[1.2,.3],[1.1,.45],[1,1]].map(([f,o])=>{const R=n1(R0*f);return`<path d="M${n1(cx-R0*f)} ${g}A${R} ${R} 0 0 0 ${n1(cx+R0*f)} ${g}Z" fill="${fl}" opacity="${o}"/>`}).join('')):'',
+  glint=q1<1&&!e.top?`<path d="M${n1(cx-R0*.6)} ${g+1}H${n1(cx+R0*.6)}" stroke="#e6f03c" stroke-width="2.500" opacity="${n1((1-q1)*10)/10}"/>`:'',f0=q1<1?tr.c0:fl;
+  let s=e.top?`<rect x="${x0}" y="${y0}" width="${W}" height="${y1-y0}" fill="${f0}"/>${wave}<rect x="44" y="-18" width="152" height="172" rx="8" fill="#1f7f8c"/><rect x="50" y="-12" width="140" height="160" rx="5" fill="none" stroke="#4fb3bf" stroke-width="1.500"/>`:
    `<rect x="${x0}" y="${y0}" width="${W}" height="${g-y0}" fill="#0d4a57"/><path d="${[-1,0,1,2,3].map(i=>`M${i*80+4} ${y0}V${g-14}`).join('')}" stroke="#0a3e49" stroke-width="3"/><rect x="${x0}" y="${g-14}" width="${W}" height="14" fill="#093641"/>`+
-   `<rect x="${x0}" y="${g}" width="${W}" height="${y1-g}" fill="#b8431d"/><path d="M${x0} ${g+1}h${W}" stroke="#fff" stroke-width="2.500"/>`+
+   `<rect x="${x0}" y="${g}" width="${W}" height="${y1-g}" fill="${f0}"/>${wave}<path d="M${x0} ${g+1}h${W}" stroke="#fff" stroke-width="2.500"/>${glint}`+
    (e.big||e.bar?'':`<rect x="22" y="149" width="192" height="5" rx="2.500" fill="#3fb0bd"/><rect x="22" y="152" width="192" height="3" rx="1.500" fill="#1f7f8c"/>`);
+  s+=`<g opacity="${pk}">`;
   if(e.bar)s+=`<rect x="${x0}" y="${y0}" width="${56-x0}" height="${g-y0}" fill="#d9e4e4"/><path d="M56 ${y0}V${g}" stroke="#a9bfc2" stroke-width="4"/><path d="M56 -3H110" stroke="#5d7b82" stroke-width="5"/>`;
   if(e.wall){const R=e.wall>100;s+=`<rect x="${R?e.wall:x0}" y="${y0}" width="${R?x0+W-e.wall:e.wall-x0}" height="${g-y0}" fill="#d9e4e4"/><path d="M${e.wall} ${y0}V${g}" stroke="#a9bfc2" stroke-width="4"/>`}
   if(e.chair){const [c,d]=e.chair,b=d>0?c+34:c;s+=`<g stroke="#d8b98a" stroke-width="5" stroke-linecap="round" fill="none"><path d="M${c+2} 117V147M${c+32} 117V147" stroke="#b08f5e"/><path d="M${c} 115H${c+34}"/><path d="M${b} 115V74"/></g>`}
   const tw=e.towel&&(e.towel=='under'?[J.foot[0]+3,149]:[J[e.towel][0]+(e.towel=='foot'?-1:0),148.5]);if(tw)s+=`<rect x="${n1(tw[0]-15)}" y="${tw[1]-(e.towel=='under'?3:1)}" width="30" height="${e.towel=='under'?5:4}" rx="2" fill="#ff86a5"/>`;
   if(e.block)s+='<path d="M97 149h26M102 149v-11h16v11" fill="none" stroke="#dfe8e9" stroke-width="4" stroke-linejoin="round"/>';
+  s+='</g>';
   let b='';if(e.ball){const sm=e.any&&!gear('ball')&&gear('mini'),r=sm?11:26,p=Array.isArray(e.ball)?[mix(...e.ball,t),124]:e.ball=='hip'?[J.hip[0],J.hip[1]+34]:go(J[e.ball],e.ball=='hand'?a[2]:a[4],e.ball=='hand'?r-4:14);
-    b=`<g transform="translate(${n1(p[0])} ${n1(p[1])}) rotate(${n1(p[0]*2.2)}) scale(${r/26})"><circle r="26" fill="${sm?'#ef8f5b':'#e6f03c'}"/><path d="M-26 0Q0 -13 26 0M-26 0Q0 13 26 0" fill="none" stroke="#0b2c35" stroke-opacity=".22" stroke-width="2"/></g>${sm?'':`<ellipse cx="${n1(p[0]-9)}" cy="${n1(p[1]-11)}" rx="7" ry="4" fill="#fff" fill-opacity=".55" transform="rotate(-38 ${n1(p[0]-9)} ${n1(p[1]-11)})"/>`}`}
+    b=`<g opacity="${pk}"><g transform="translate(${n1(p[0])} ${n1(p[1])}) rotate(${n1(p[0]*2.2)}) scale(${r/26})"><circle r="26" fill="${sm?'#ef8f5b':'#e6f03c'}"/><path d="M-26 0Q0 -13 26 0M-26 0Q0 13 26 0" fill="none" stroke="#0b2c35" stroke-opacity=".22" stroke-width="2"/></g>${sm?'':`<ellipse cx="${n1(p[0]-9)}" cy="${n1(p[1]-11)}" rx="7" ry="4" fill="#fff" fill-opacity=".55" transform="rotate(-38 ${n1(p[0]-9)} ${n1(p[1]-11)})"/>`}</g>`}
   const small=e.small?`<circle cx="${e.small[0]}" cy="${e.small[1]}" r="9.500" fill="#ef8f5b" stroke="#0b2c35" stroke-width="1.500"/><path d="M${e.small[0]-5} ${e.small[1]-3}q2-3 5-3" stroke="#ffd7bf" stroke-width="1.600" fill="none"/>`:'';
   const near='#fff',far=fv?'#fff':'#8db6bd',edge=e.top?'#1f7f8c':'#0d4a57',front=e.ball=='hand'||e.ball=='foot',pt=(k,l,u)=>[mix(J[k][0],J[l][0],u),mix(J[k][1],J[l][1],u)];
   const line=(ps,col,w)=>`<polyline points="${ps.map(p=>p.map(n1)).join(' ')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const toe=(f,k,mode)=>{if(mode=='v')return J[f];const sh=ang(J[k],J[f]),[m1,m2=m1]=mode.split('>'),p=footAng(m1,sh,e.f),q=footAng(m2,sh,e.f),d=((q-p+540)%360+360)%360-180;return go(J[f],p+d*t,mode=='r'||mode=='l'?7:10)};
+  const toe=(f,k,mode)=>{if(mode=='v')return J[f];const sh=ang(J[k],J[f]),[m1,m2=m1]=mode.split('>'),p=footAng(m1,sh,e.f),q=footAng(m2,sh,e.f),d=((q-p+540)%360+360)%360-180;return T[f]=gl(L?.T[f],go(J[f],p+d*t,mode=='r'||mode=='l'?7:10))};
   const leg=(h,k,f,col,w,m)=>line([J[h],J[k],J[f],toe(f,k,m)],col,w);
   const bn=e.band?line([J[e.band[0]],J[e.band[1]]],'#ff86a5',3.5):'';
   let rg='';if(e.ring){const q=e.ring=='knee'?J.knee:pt('knee','foot',.72);rg=`<ellipse cx="${n1(q[0])}" cy="${n1(q[1])}" rx="7" ry="14" fill="none" stroke="#c3a9ff" stroke-width="3.600" transform="rotate(${n1(-(e.ring=='knee'?ang(J.hip,J.knee):ang(J.knee,J.foot)))} ${n1(q[0])} ${n1(q[1])})"/>`}
@@ -554,8 +565,9 @@ function draw(svg,id,t,plain){
   const torso=fv?`<path d="M${J.s2.map(n1)}Q${mid(J.s2,J.p2)} ${J.p2.map(n1)}L${J.p1.map(n1)}Q${mid(J.s1,J.p1)} ${J.s1.map(n1)}Z" fill="${near}" stroke="${near}" stroke-width="9" stroke-linejoin="round"/>`:`<path d="M${J.hip.map(n1)}Q${m.map(n1)} ${J.sho.map(n1)}" fill="none" stroke="${near}" stroke-width="17" stroke-linecap="round"/>`,arm=[J.s1,J.elbow,J.hand],
   ff=e.face??e.f,ha=Math.abs(J.head[0]-J.sho[0])+Math.abs(J.head[1]-J.sho[1])?ang(J.sho,J.head):a[0],hair='#e0673c',ink='#0b2c35',
   head=`<g transform="translate(${J.head.map(n1).join(' ')}) rotate(${n1(90-ha)}) scale(${ff||1} 1)"><circle r="10.200" fill="${near}"/>`+(ff?`<ellipse cx="5.600" cy="-1.500" rx="1.900" ry="2.700" fill="${ink}"/>`:e.back?'':`<ellipse cx="-3.800" cy="-1" rx="1.900" ry="2.700" fill="${ink}"/><ellipse cx="3.800" cy="-1" rx="1.900" ry="2.700" fill="${ink}"/>`)+'</g>';
-  if(svg.dataset.vb!=vb){svg.setAttribute('viewBox',vb);svg.dataset.vb=vb}
+  const vs=vb2.map(n1).join(' ');if(svg.dataset.vb!=vs){svg.setAttribute('viewBox',vs);svg.dataset.vb=vs}
   svg.innerHTML=s+(front?'':b)+(fv?'':line([J.s2,J.e2,J.h2],far,9))+leg('p2','k2','f2',far,11,e.ft2||e.ft)+rg+torso+(fv&&!e.low?line([J.p1,pt('p1','knee',.02)],edge,.1):'')+leg('p1','knee','foot',near,fv?11:12,e.ft)+(fv?line([J.p2,pt('p2','k2',.45)],hair,12.5):'')+line([J.p1,pt('p1','knee',.45)],hair,fv?12.5:15)+(fv?line([J.p1,J.p2],hair,12.5)+line([J.s2,J.e2,J.h2],edge,12)+line([J.s2,J.e2,J.h2],far,9):'')+(e.bar?`<circle cx="110" cy="-3" r="5" fill="#0b2c35"/>`:'')+(front?b:'')+bn+line(arm,edge,12.5)+line(arm,near,9.5)+head+small;
+  svg._l={J,m,T,g,vb:vb2,top:e.top};
   return J}
 /* Speicher: Browser zuerst, dazu die private Datenbank der Seite, damit es auf allen Geräten gleich ist */
 let st={lv:{},goal:4,t:0,snd:true,voice:true,gear:{ball:1,bar:0,grip:1,band:1,ring:1,mini:1,chair:1,towel:1}},log=[],tests=[],sport=[],pend=[],db=null,base='';
@@ -733,19 +745,22 @@ function prep(){const s=S[sel.i],nd=needs(s),at={mat:'Oder ein dicker Teppich',b
 function open(s,at=0,worked=0){
   run={s,p:plan(s),i:Math.min(at,plan(s).length-1),left:0,on:true,worked,last:performance.now(),tick:-1};
   $('segs').innerHTML=run.p.filter(p=>!p.rest).map(()=>'<i><b></b></i>').join('');
-  $('prep').hidden=true;$('player').hidden=false;lockBody(1);wake();phase();$('pause').focus()}
+  $('prep').hidden=true;$('player').hidden=false;$('pFig')._l=$('pFig')._t=null;lockBody(1);wake();phase();$('pause').focus()}
 async function wake(){try{lock=await navigator.wakeLock?.request('screen')}catch{}}
-function flash(t){const f=$('flash');f.textContent=t;f.style.fontSize=t.length>5?'76px':'';f.classList.remove('go1');void f.offsetWidth;f.classList.add('go1')}
+const again=(q,c)=>{if(calm)return;q.classList.remove(c);void q.offsetWidth;q.classList.add(c)};
+/* Übergang: Figur gleitet von der alten in die neue Haltung, die Bodenfarbe breitet sich von der Matte aus */
+function glide(id,col){const f=$('pFig'),c0=f._c||col;f._c=col;f._t=f._l&&!calm?{t0:performance.now(),l:f._l,c0,same:f._id==id}:null;f._id=id}
 const later=(t,ms)=>{const q=run,at=run.i;setTimeout(()=>{if(run==q&&run.on&&run.i==at)say(t)},ms)};
 function phase(first){const p=run.p[run.i],e=X[p.id];run.left=p.sec;run.half=false;run.tick=-1;
-  $('phase').textContent=p.rest?`${run.i?'Wechsel':'Mach dich bereit'}, gleich: ${p.l}`:p.l;$('pName').textContent=e.n;$('pCue').textContent=e.q;$('hint').textContent=p.c?Y[now()[0]][1]:'';$('ring').setAttribute('stroke',p.rest?'#fff':'#e6f03c');
+  $('phase').textContent=p.rest?`${run.i?'Als Nächstes':'Mach dich bereit'}, ${p.l}`:p.l;$('pName').textContent=e.n;$('pCue').textContent=e.q;$('hint').textContent=p.c?Y[now()[0]][1]:'';$('ring').setAttribute('stroke',p.rest?'#fff':'#e6f03c');
   const nw=e.g?.find(gear);
-  if(p.rest){const at=run.i,t=`${at?'Wechsel. ':''}Als Nächstes: ${e.n}.${nw?` Du brauchst: ${G[nw][0]}.`:''}`;if(at){hush();play('rest');flash('Wechsel!');later(t,1300)}else say(t)}
-  else{hush();play('go');flash('Los!');later(e.sw?'Los, erste Seite.':'Los!',950)}
-  $('player').classList.toggle('rs',!!p.rest);
+  if(p.rest){const at=run.i,t=`${at?'Wechsel. ':''}Als Nächstes: ${e.n}.${nw?` Du brauchst: ${G[nw][0]}.`:''}`;if(at){hush();play('rest');later(t,1300)}else say(t)}
+  else{hush();play('go');later(e.sw?'Los, erste Seite.':'Los!',950)}
+  $('player').classList.toggle('rs',!!p.rest);glide(p.id,p.rest?'#14606f':'#b8431d');if(run.i)again($('pause'),'pu');
+  for(const q of p.rest?['phase','pName','pCue']:['phase'])again($(q),'inn');run.fill=performance.now();
   paint()}
 function paint(){const p=run.p[run.i];$('time').textContent=Math.max(0,Math.ceil(run.left));$('pTxt').textContent=run.on?'Pause':'Weiter geht’s';$('pause').setAttribute('aria-label',run.on?'Pause':'Weitermachen');
-  $('ring').setAttribute('stroke-dasharray',`${Math.max(0,100*run.left/p.sec)} 100`);
+  $('ring').setAttribute('stroke-dasharray',`${Math.max(0,100*run.left/p.sec*(calm?1:1-(1-Math.min(1,(performance.now()-(run.fill||0))/650))**3))} 100`);
   const k=run.i>>1;[...$('segs').children].forEach((x,j)=>x.firstChild.style.width=(j<k?100:j>k||p.rest?0:100*(1-run.left/p.sec))+'%')}
 function move(){if(run.i+1>=run.p.length)return finish();run.i++;phase()}
 function skip(d){if(!run)return;const b=run.i>>1;if(d>0){if(b+1>=run.p.length/2)return finish();run.i=2*b+2}else run.i=run.p[run.i].rest?Math.max(0,2*b-2):2*b;phase()}
@@ -832,8 +847,8 @@ function frame(n){
   if(run){const p=run.p[run.i];
     if(run.on){const dt=Math.min(1,(n-run.last)/1000);if(dt>0){run.left-=dt;run.worked+=dt}
       const s=Math.ceil(run.left);
-      if(s!=run.tick){run.tick=s;if(s<=3&&s>0)play('tick');
-        if(!p.rest&&!run.half&&run.left<=p.sec/2){run.half=true;if(X[p.id].sw){hush();play('half');flash('Seite!');later('Seite wechseln!',900);$('phase').textContent=p.l+', andere Seite'}else if(p.c)say(cheer[(run.i>>1)%cheer.length])}
+      if(s!=run.tick){run.tick=s;if(s<=3&&s>0){play('tick');again($('time'),'tk')}
+        if(!p.rest&&!run.half&&run.left<=p.sec/2){run.half=true;if(X[p.id].sw){hush();play('half');again($('pause'),'pu');again($('phase'),'inn');$('pFig')._t={t0:performance.now(),l:$('pFig')._l,c0:$('pFig')._c,same:1};later('Seite wechseln!',900);$('phase').textContent=p.l+', andere Seite'}else if(p.c)say(cheer[(run.i>>1)%cheer.length])}
       }
       if(run.left<=0)move();else paint()}
     if(run){run.last=n;draw($('pFig'),run.p[run.i].id,wave(n))}
