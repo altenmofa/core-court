@@ -496,6 +496,15 @@ S.push({id:'pa',p:1,c:-1,n:'Bauch',k:'Gerade Bauchmuskeln und Spannung',t:'Die G
 {id:'pc',p:1,c:-1,n:'Rücken und Stütz',k:'Rückseite, Hüfte, Schultern',t:'Das Gegengewicht zum Bauch: Rücken, Po und Schultern halten dich stabil.',h:'arch',eq:[],m:['back','glute','push'],v:['knee','dip','tier','knee','dip','tier','knee','dip','knee','wand','tier','wand','tier'],w:['wrist','cat',['deepsq','world']],s:['puppy',['fold','hamch'],['hip','pigeon']]},
 {id:'pd',p:1,c:-1,n:'Beweglich',k:'Dehnen und Aufrichten',t:'Zehn ruhige Dehnungen. Am besten nach dem Studio oder an einem freien Tag.',h:'cobra',eq:['mob','wake'],only:['cat','world',['openbook','thread'],'cobra',['hip','pigeon'],['fold','hamch'],['sideball','sidebend'],['chest','puppy'],['twist','fig4'],'child']});
 const week=()=>S.filter(s=>s.p).slice(0,st.goal),doneIn=(s,l)=>l.some(x=>x.s==s.id||s.eq.includes(x.s));
+/* Wochenwechsel: je Reihe und Stufe gleichwertige Übungen für denselben Bereich. Die Bewertung zählt immer für die Reihe */
+const VAR={plank:[['plank','bear','shtap'],['ballplank','climb','bearsh'],['stir','chairplank','slmount'],['longplank','planklift','slroll'],['saw','longroll','slroll']],
+lsit:[['sitlift','chairknee','toetap'],['tucksit','chairlean','legdown'],['lsit','chairbike','minilower'],['lsitfull','chlsit','scissor'],['vsit','chlsit','scissor']],
+wipe:[['wipe1','crossc','russ'],['wipe2','russ','windmill'],['wipe3','sitthru','minicross'],['wipe4','sitthru','minicross'],['wipe5','sitthru','wipe4']],
+chop:[['chop1','march','windmill'],['chop2','crossc','windmill'],['chop3','towelbend','crossc'],['chop4','sidescale','towelbend'],['chop5','sidescale','chop4']],
+glute:[['bridge','ringbridge','chstand'],['ballbridge','bridge1','chstand'],['curl','slcurl','bulg'],['curl1','skater','slcurl'],['hinge','pistol','curl1']],
+push:[['scappush','wallpush','bear'],['lean','pikehold','chsup'],['frog','dip1','crab'],['lean1','dip2','pikehold'],['tuckpl','dip2','lean1']]};
+const weekNo=()=>{const[b,w]=now();return b*4+w},extra=(s,n=weekNo())=>{const v=[...new Set(s.v)];return v[n%v.length]};
+function weekMix(s){let old=[],u;for(let n=0,N=weekNo();n<=N;n++){const ch=[...s.m,extra(s,n)],base=ch.map(cur);u=[];ch.forEach((c,i)=>{const o=i&&VAR[c]?VAR[c][lv(c)]:[base[i]],q=o.map((_,j)=>o[(n+j)%o.length]).filter(x=>ok(x)&&!u.includes(x)&&(x==base[i]||!base.includes(x)));u.push(q.find(x=>!old.includes(x))||q[0]||base[i])});u=old=choose(u)}return u}
 const CAT=['Core und Kraft','Beweglich und gesund','Spiel und Skills'];
 /* Jahresplan: 13 Blöcke zu vier Wochen, gezählt werden nur Wochen mit Training */
 const Y=[['Fundament','Technik zuerst. Lieber leichter und sauber.',['hollow','flank','chair','mob','ball']],['Langsam ablassen','Lass dir bei jedem Absenken drei Sekunden Zeit.',['slide','pil','prev','flank','mob']],['Halten','Bleib am schwersten Punkt zwei Sekunden stehen.',['hollow','tier','bar','wake','flank']],['Rotation','Dreh aus dem Rumpf, die Hüfte bleibt stabil.',['tennis','flank','stand','ball','mob']],['Stützkraft','Drück den Boden weg, Schultern aktiv.',['bar','chair','tier','prev','mob']],['Tiefe Mitte','Ausatmen, wenn es schwer wird.',['pil','slide','flank','wake','hollow']],['Halbzeit','Wiederhole deinen Core-Test und geh Stufen hoch.',['hollow','tennis','ball','prev','mob']],['L-Sit','Beine aus dem Bauch heben, nicht aus Schwung.',['skill','chair','flank','stand','mob']],['Aufschlagkraft','Zieh explosiv, brems kontrolliert.',['tennis','prev','bar','slide','wake']],['Kopfüber','Hände spreizen, Boden wegschieben.',['hand','pil','tier','flank','mob']],['Lange Hebel','Arme und Beine weiter weg vom Körper.',['hollow','slide','skill','prev','mob']],['Skill-Block','Übe die Stufe, die dir gerade noch gelingt.',['skill','hand','bar','flank','wake']],['Finale','Zeig, was du dir in einem Jahr aufgebaut hast.',['skill','tennis','tier','hollow','mob']]];
@@ -572,11 +581,11 @@ const choose=(ids)=>{const u=[];for(const id of ids)u.push([id,...(X[id].alt||[]
 const base0=()=>{const v=['hollow','plank','side','back'].map(c=>st.lv[c]|0);return Math.max(0,Math.floor(v.reduce((a,b)=>a+b,0)/4)-1)};
 const lv=c=>Math.min(4,Math.max(0,st.lv[c]??base0())),cur=c=>C[c][2][lv(c)];
 const runs=s=>log.filter(l=>l.s==s.id).length,turn=(l,k)=>{const u=[];l.forEach((v,i)=>{const o=Array.isArray(v)?v:[v];u.push([...o.slice((k+i)%o.length),...o].find(x=>!u.includes(x))||o[0])});return u};
-const chains=(s,k=runs(s))=>s.p?[...s.m,s.v[now()[0]]]:turn(s.m,k);
+const chains=(s,k=runs(s))=>s.p?[...s.m,extra(s)]:turn(s.m,k);
 /* Joker: in Runde zwei kommt zum Schluss eine Überraschung aus einer Reihe, die heute sonst nicht dran ist */
 const JK=['tier','roll','stand','foot','sho','knee','chair','slide','dip','side','glute'];
 const joker=(s,k,used)=>{const o=JK.filter(c=>!chains(s,k).includes(c)),n=(k*5+S.indexOf(s)*3)%o.length;for(let i=0;i<o.length;i++){const x=cur(o[(n+i)%o.length]);if(ok(x)&&!used.includes(x))return x}return used[4]};
-const parts=(s,k=s.p?now()[0]:runs(s))=>{if(s.only)return{o:choose(turn(s.only,k))};const m=choose(chains(s,k).map(cur)),o={w:choose(turn(s.w,k)),m,s:choose(turn(s.s,k))};if(!s.p)o.j=joker(s,k,m);return o};
+const parts=(s,k=s.p?weekNo():runs(s))=>{if(s.only)return{o:choose(turn(s.only,k))};const m=s.p?weekMix(s):choose(chains(s,k).map(cur)),o={w:choose(turn(s.w,k)),m,s:choose(turn(s.s,k))};if(!s.p)o.j=joker(s,k,m);return o};
 const needs=s=>{const p=parts(s),z=new Set(['mat']);Object.values(p).flat().forEach(i=>{const e=X[i];if(e.g)e.any?z.add(e.g.find(gear)):e.g.forEach(g=>z.add(g));if(e.opt&&gear(e.opt))z.add(e.opt)});return Object.keys(G).filter(g=>z.has(g))};
 const monday=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-(x.getDay()+6)%7);return x};
 const now=()=>{const m=+monday(Date.now()),w=new Set(log.map(l=>+monday(l.d)).filter(x=>x<m)).size%52;return[w>>2,w%4]};
@@ -589,10 +598,10 @@ const M=[['1','Erste Einheit',()=>log.length>=1],['5','Fünf Einheiten',()=>log.
 const medal=(t,on)=>`<svg viewBox="0 0 76 88" aria-hidden="true"><path d="M22 0h14l6 34H28zM54 0H40l-6 34h14z" fill="${on?'#d5663e':'#46707a'}"/><circle cx="38" cy="56" r="29" fill="${on?'#e6f03c':'#46707a'}"/><circle cx="38" cy="56" r="23" fill="none" stroke="${on?'#a9b31c':'#6b909a'}" stroke-width="2"/><text x="38" y="66" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="28" fill="${on?'#0b2c35':'#a9c4c9'}">${t}</text></svg>`;
 /* Steigerung: zweimal hintereinander zu leicht = eine Stufe höher, zweimal zu schwer = eine tiefer.
    Zum neuen Block steigt jede Übung, die mindestens dreimal gut lief. */
-let news=[];const bump=(c,d)=>{const a=lv(c),b=Math.min(4,Math.max(0,a+d));st.fb={...st.fb,[c]:{e:0,h:0,n:0}};if(a==b)return;st.lv={...st.lv,[c]:b};st.ld={...st.ld,[c]:Date.now()};news.push(`${d>0?'Hochgestuft':'Leichter gemacht'}: ${X[C[c][2][a]].n} wird zu ${X[C[c][2][b]].n}.`)};
+let news=[];const bump=(c,d)=>{const a=lv(c),b=Math.min(4,Math.max(0,a+d));st.fb={...st.fb,[c]:{e:0,h:0,n:0}};if(a==b)return;st.lv={...st.lv,[c]:b};st.ld={...st.ld,[c]:Date.now()};news.push(`${C[c][0]} ist jetzt ${d>0?'schwerer':'leichter'}: Stufe ${b+1}, zum Beispiel ${X[C[c][2][b]].n}.`)};
 function grade(v){for(const c in v){const f={e:0,h:0,n:0,...st.fb?.[c]},x=v[c];if(x>0){f.e++;f.h=0;f.n++}else if(x<0){f.h++;f.e=0;f.n=Math.max(0,f.n-1)}else{f.e=f.h=0;f.n++}st.fb={...st.fb,[c]:f};if(f.e>1)bump(c,1);else if(f.h>1)bump(c,-1)}saveSt()}
 function step(){const b=now()[0];if(st.bl===undefined){st.bl=b;return}if(b==st.bl||b<st.bl&&!(st.bl==12&&b==0))return;
-  const old=st.bl;st.bl=b;for(const c of new Set(S.filter(s=>s.p&&s.m).flatMap(s=>[...s.m,s.v[old]])))if((st.fb?.[c]?.n||0)>=3)bump(c,1);news.unshift(`Neuer Block: ${Y[b][0]}.`);saveSt()}
+  st.bl=b;for(const c of new Set(S.filter(s=>s.p&&s.m).flatMap(s=>[...s.m,...s.v])))if((st.fb?.[c]?.n||0)>=3)bump(c,1);news.unshift(`Neuer Block: ${Y[b][0]}.`);saveSt()}
 const PRE=[['Wohnzimmer',{ball:1,bar:0,grip:1,band:1,ring:1,mini:1,chair:1,towel:1}],['Mit Stange',{ball:1,bar:1,grip:1,band:1,ring:1,mini:1,chair:1,towel:1}],['Matte + Stuhl',{ball:0,bar:0,grip:0,band:0,ring:0,mini:0,chair:1,towel:0}]];
 const chips=s=>needs(s).map(g=>`<span>${ico(g)}${G[g][0]}</span>`).join('');
 /* Anderer Sport: je Tag und Sportart höchstens ein Eintrag */
@@ -665,7 +674,7 @@ function home(){
   $('pick').innerHTML=CAT.map((q,c)=>`<h3>${q}</h3><div class="lane">${S.map((x,i)=>x.c!=c?'':`<button class="tile" data-i="${i}" aria-pressed="${i==sel.i}"><svg class="fig" data-f="${x.h}" aria-hidden="true"></svg><span><b>${x.n}</b><small>${x.k}</small></span></button>`).join('')}</div>`).join('');
   document.querySelectorAll('#pick .lane').forEach((q,i)=>{if(sc[i]!=null)q.scrollLeft=sc[i]});
   const row=(ids,sec)=>`<ul class="mini">${ids.map(i=>`<li>${X[i].n}<span>${sec} Sek.</span></li>`).join('')}</ul>`;
-  const [b0,w0]=now(),z0=Z[w0];$('mainT').textContent=s.only?`${s.n}: zehn Dehnungen`:`${s.n}: ${s.p?'vier Übungen':'fünf Übungen'}`;$('mainS').textContent=s.only?'Je 75 Sekunden, bei einseitigen Übungen Seitenwechsel zur Halbzeit.':`${s.p?'Drei':'Zwei'} Runden, je ${z0[1]} Sekunden Arbeit und ${z0[2]} Sekunden Pause.${s.p?` Diese Übungen bleiben den ganzen Block, damit du besser wirst.`:''}`;
+  const [b0,w0]=now(),z0=Z[w0];$('mainT').textContent=s.only?`${s.n}: zehn Dehnungen`:`${s.n}: ${s.p?'vier Übungen':'fünf Übungen'}`;$('mainS').textContent=s.only?'Je 75 Sekunden, bei einseitigen Übungen Seitenwechsel zur Halbzeit.':`${s.p?'Drei':'Zwei'} Runden, je ${z0[1]} Sekunden Arbeit und ${z0[2]} Sekunden Pause.${s.p?` Die erste Übung bleibt vier Wochen dein Maßstab. Die anderen wechseln jede Woche, trainieren aber denselben Bereich.`:''}`;
   const wl=inWeek(monday(Date.now())),pl=week(),nx=pl.find(q=>!doneIn(q,wl));
   $('plan').innerHTML=pl.map(q=>{const d=doneIn(q,wl);return `<li><button data-i="${S.indexOf(q)}" aria-pressed="${q==s}" class="${d?'ok':''}"><i>${d?'✓':''}</i><span><b>${q.n}</b><small>${q.k}</small></span><em>${d?'Geschafft':q==nx?'Als Nächstes':''}</em></button></li>`}).join('');
   $('plT').textContent=nx?`${pl.filter(q=>doneIn(q,wl)).length} von ${pl.length} geschafft. Die Reihenfolge kannst du tauschen.`:'Alles geschafft! Am Montag geht es weiter. Bis dahin gilt: erholen, oder unten bei Extra stöbern.';
