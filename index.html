@@ -78,7 +78,7 @@ svg.fig{display:block;width:100%;height:auto}.ico{width:34px;height:34px;flex:no
 .sport button{display:grid;justify-items:center;align-content:center;gap:6px;padding:10px 2px;background:#ffffff1c;min-height:84px;font-size:14px}.sport svg{width:34px;height:34px}
 .sport [aria-pressed=true]{background:var(--ball);color:#0b2c35}
 #spT:empty{display:none}#spT{margin-top:10px;font-size:15px}#spT button{background:none;text-decoration:underline;padding:0;text-align:left;font-size:15px}
-.week i{position:relative}.week .osp::after{content:"";position:absolute;bottom:-11px;width:7px;height:7px;border-radius:50%;background:#fff}
+.week i{position:relative}.week b{position:absolute;top:-9px;right:-7px;min-width:21px;height:21px;border-radius:11px;background:#0b2c35;color:#fff;font:700 13px/21px Barlow,sans-serif;text-align:center}.week .osp::after{content:"";position:absolute;bottom:-11px;width:7px;height:7px;border-radius:50%;background:#fff}
 .cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;text-align:center;font-size:14px;color:var(--soft)}.cnt svg{width:28px;height:28px;color:var(--ink)}.cnt b{display:block;font-size:34px;color:var(--ink)}
 </style>
 <style>
@@ -86,6 +86,7 @@ svg.fig{display:block;width:100%;height:auto}.ico{width:34px;height:34px;flex:no
 #plan b{font:700 23px/1.05 "Barlow Condensed",sans-serif;display:block}#plan small{font-weight:400;font-size:14px;color:var(--soft);display:block;margin-top:3px}#plan em{font-style:normal;font-size:14px}
 #plan i{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center;font:700 18px Barlow,sans-serif}#plan .ok i{background:var(--clay);border-color:var(--clay);color:#fff}
 #plan [aria-pressed=true]{background:var(--clay);color:#fff}#plan [aria-pressed=true] small{color:#fff}#plan [aria-pressed=true] i{border-color:#fff}
+#plan .exl{padding:12px 16px;border:2px dashed var(--line);border-radius:14px}
 #note{background:var(--ball);color:#0b2c35;border-radius:14px;padding:14px 16px;margin-top:16px;font-weight:600}#note:empty{display:none}
 #mainT{margin-top:34px;font-size:26px}
 </style>
@@ -95,7 +96,7 @@ svg.fig{display:block;width:100%;height:auto}.ico{width:34px;height:34px;flex:no
 <details class="more"><summary id="gearS">Material</summary><p class="sub">Alle Einheiten passen sich an. Fehlt etwas, kommt automatisch eine andere Übung.</p>
   <div class="pre" id="pre"></div><div class="gear" id="gear"></div>
 </details>
-<details class="more" id="extra"><summary>Extra: Lust auf etwas anderes?</summary><p class="sub">Diese Einheiten sind freiwillig. Sie zählen für deine Reise, haken aber nichts im Wochenplan ab.</p><div class="pick" id="pick"></div></details>
+<details class="more" id="extra"><summary>Extra: Lust auf etwas anderes?</summary><p class="sub">Diese Einheiten sind freiwillig. Sie zählen für deine Reise und stehen bei deiner Woche als Extra.</p><div class="pick" id="pick"></div></details>
 </div></section>
 
 <style>
@@ -125,7 +126,7 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 .tst p{color:var(--soft);font-size:15px}.tst button{background:var(--clay);color:#fff;padding:0 18px;grid-row:span 2}
 .sp{display:flex;align-items:flex-end;gap:4px;height:64px;grid-column:1/-1;margin-top:6px}.sp i{flex:0 1 34px;background:var(--wall);border-radius:4px 4px 0 0;font:600 13px/1 Barlow,sans-serif;color:#fff;text-align:center;padding-top:5px;min-height:22px}.sp i.best{background:var(--clay)}
 .wk{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:20px;text-align:center;font-size:13px;color:var(--soft)}
-.wk{align-items:end}.wk div{display:flex;flex-direction:column-reverse;gap:4px;margin-bottom:6px}.wk i{height:18px;border-radius:5px;background:var(--line);flex:none}.wk .on{background:var(--clay)}.wk .x{background:#e6f03c;outline:1px solid #a9b31c}
+.wk{align-items:end}.wk b{display:block;color:var(--ink,#0b2c35);font-size:16px}.wk div{display:flex;flex-direction:column-reverse;gap:4px;margin-bottom:6px}.wk i{height:18px;border-radius:5px;background:var(--line);flex:none}.wk .on{background:var(--clay)}.wk .x{background:#e6f03c;outline:1px solid #a9b31c}
 .his{list-style:none;padding:0;margin:14px 0 0}.his li{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding:6px 0}.his b{flex:1}.his span{color:var(--soft);font-size:15px}.his button{font-size:14px;color:var(--soft);padding:0 8px}
 </style>
 <div id="vR" hidden>
@@ -186,6 +187,7 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 .over>#stage{flex:1 1 170px;min-height:150px;z-index:0;display:grid;place-items:center}#stage svg{width:100%;height:100%;overflow:visible}
 #flash{position:absolute;inset:0;display:grid;place-items:center;font-size:120px;color:var(--ball);opacity:0;pointer-events:none;text-shadow:0 4px 0 #0b2c35}
 #flash.go1{animation:fl .9s ease-out}@keyframes fl{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.08)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.3)}}
+#player.rs{--clay:#14606f;--deep:#093641}
 #info{text-align:center;padding-top:10px}
 #phase{font-weight:600;font-size:17px}#pName{font-size:clamp(30px,8vw,42px)}#pCue{margin:5px auto 0;min-height:3em;font-size:17px;max-width:44ch;line-height:1.4}
 .ctl{display:grid;grid-template-columns:1fr 150px 1fr;gap:12px;align-items:center;justify-items:center;margin-top:8px}
@@ -637,10 +639,10 @@ function trip(){
   const [bl,wo]=now();$('yr').innerHTML=Y.map((q,j)=>`<div><b class="num">${j+1}</b><h3>${q[0]}</h3><span role="img" aria-label="${j<bl?'geschafft':j==bl?`Woche ${wo+1} von 4`:'kommt noch'}">${[0,1,2,3].map(k=>`<i class="${j<bl||j==bl&&k<wo?'on':j==bl&&k==wo?'now':''}"></i>`).join('')}</span><p>${q[1]}</p></div>`).join('');
   $('tests').innerHTML=T.map(q=>{const v=tests.filter(x=>x.k==q.k),b=Math.max(0,...v.map(x=>x.sec)),f=v[0]?.sec,g=v.length>1?v.at(-1).sec-f:0;return `<div class="tst"><h3>${q.n}</h3><button data-t="${q.k}" aria-label="${q.n} messen">Messen</button><p>${v.length?`Bestzeit ${mmss(b)}${g>0?`, ${g} Sek. mehr als am Anfang`:''}`:'Noch keine Zeit, leg deinen Startwert fest'}</p>${v.length?`<div class="sp">${v.slice(-8).map(x=>`<i class="${x.sec==b?'best':''}" style="height:${Math.max(34,100*x.sec/b)}%" title="${dat(x.d)}">${x.sec}</i>`).join('')}</div>`:''}</div>`}).join('');
   const m0=monday(Date.now()),W=[...Array(8)].map((_,j)=>{const m=new Date(m0);m.setDate(m.getDate()-7*(7-j));return[m,inWeek(m).length]});
-  $('wkT').textContent=`Ein Kästchen je Einheit, dein Plan sind ${st.goal} pro Woche. Gelb heißt: Extra gemacht.`;
-  $('wk').innerHTML=W.map(q=>`<span><div role="img" aria-label="${q[1]} Einheiten">${[...Array(Math.min(6,Math.max(st.goal,q[1])))].map((_,j)=>`<i class="${j<q[1]?(j>=st.goal?'x':'on'):''}"></i>`).join('')}</div>${dat(q[0],{day:'numeric',month:'numeric'})}</span>`).join('');
-  const all2=[...log,...sport].sort((a,b)=>b.d-a.d).slice(0,40);
-  $('his').innerHTML=all2.length?all2.map(l=>`<li><b>${l.a?A.find(q=>q[0]==l.a)[1]:S.find(z=>z.id==l.s)?.n||''}</b><span>${dat(l.d,{weekday:'short',day:'numeric',month:'short'})}${l.a?'':`, ${l.min} Min.`}</span><button data-x="${l.id}">Löschen</button></li>`).join(''):'<li><span>Nach deiner ersten Einheit steht hier der erste Eintrag.</span></li>';
+  $('wkT').textContent=`Ein Kästchen je Einheit, dein Plan sind ${st.goal} pro Woche. Gelb heißt: Extra gemacht. Die Zahl zeigt alle Einheiten der Woche.`;
+  $('wk').innerHTML=W.map(q=>`<span><div role="img" aria-label="${q[1]} Einheiten">${[...Array(Math.min(14,Math.max(st.goal,q[1])))].map((_,j)=>`<i class="${j<q[1]?(j>=st.goal?'x':'on'):''}"></i>`).join('')}</div><b>${q[1]||'&nbsp;'}</b>${dat(q[0],{day:'numeric',month:'numeric'})}</span>`).join('');
+  const all2=[...log,...sport].sort((a,b)=>b.d-a.d).slice(0,60);
+  $('his').innerHTML=all2.length?all2.map(l=>`<li><b>${l.a?A.find(q=>q[0]==l.a)[1]:S.find(z=>z.id==l.s)?.n||''}</b><span>${dat(l.d,{weekday:'short',day:'numeric',month:'short'})}${l.a?'':`, ${new Date(l.d).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr`}${l.a?'':`, ${l.min} Min.`}</span><button data-x="${l.id}">Löschen</button></li>`).join(''):'<li><span>Nach deiner ersten Einheit steht hier der erste Eintrag.</span></li>';
 }
 /* Übungen: Skills als Weg über die fünf Stufen, darunter die ganze Sammlung */
 const SK=[['L-Sit','lsit',3],['Froschstand','push',2],['V-Up','hollow',4],['Handstand','wand',3],['Dragon Flag','roll',4],['Pistol Squat','knee',4],['Tuck Planche','push',4],['Toes to Bar','bar',3],['Pike am Ball','ball',2]];
@@ -666,8 +668,9 @@ function home(){
   const s=S[sel.i],p=parts(s),m=monday(Date.now()),w=inWeek(m),n=streak(),td=(new Date().getDay()+6)%7;
   $('hName').textContent=s.n;$('hText').textContent=s.t;{const [b,w]=now();$('hPlan').textContent=`Block ${b+1} von 13: ${Y[b][0]}. Woche ${w+1} von 4: ${Z[w][0]}.`}$('hNeed').innerHTML=chips(s);$('start').textContent=`Los geht’s, ${Math.round(plan(s).reduce((a,q)=>a+q.sec,0)/60)} Minuten`;
   $('streak').textContent=n?`${n} ${n==1?'Woche':'Wochen'} in Folge`:log.length?`${log.length} ${log.length==1?'Einheit':'Einheiten'} geschafft`:'Dein erster Satz wartet';
-  $('week').innerHTML=['Mo','Di','Mi','Do','Fr','Sa','So'].map((d,i)=>`<i class="${w.some(l=>(new Date(l.d).getDay()+6)%7==i)?'on':''} ${sport.some(l=>l.d>=+m&&(new Date(l.d).getDay()+6)%7==i)?'osp':''} ${i==td?'now':''}">${d}</i>`).join('');
-  const left=st.goal-w.length;$('week').setAttribute('aria-label',`${w.length} Einheiten diese Woche`);$('weekTxt').textContent=left>0?`Noch ${left} in dieser Woche`:'Woche geschafft';
+  const day=i=>w.filter(l=>(new Date(l.d).getDay()+6)%7==i).length;
+  $('week').innerHTML=['Mo','Di','Mi','Do','Fr','Sa','So'].map((d,i)=>`<i class="${w.some(l=>(new Date(l.d).getDay()+6)%7==i)?'on':''} ${sport.some(l=>l.d>=+m&&(new Date(l.d).getDay()+6)%7==i)?'osp':''} ${i==td?'now':''}">${d}${day(i)>1?`<b>${day(i)}</b>`:''}</i>`).join('');
+  const left=st.goal-w.length;$('week').setAttribute('aria-label',`${w.length} Einheiten diese Woche`);$('weekTxt').textContent=left>0?`Noch ${left} in dieser Woche`:left?`Woche geschafft, ${-left} extra`:'Woche geschafft';
   $('pre').innerHTML=PRE.map((q,i)=>`<button data-p="${i}" aria-pressed="${Object.keys(q[1]).every(k=>!!q[1][k]==!!st.gear[k])}">${q[0]}</button>`).join('');
   $('gear').innerHTML=Object.keys(G).filter(k=>k!='mat').map(k=>`<button data-k="${k}" aria-pressed="${gear(k)}">${ico(k)}<span>${G[k][0].replace('zugstange','zug&shy;stange').replace('stützgriffe','stütz&shy;griffe').replace('standsband','stands&shy;band')}</span></button>`).join('');
   const sc=[...document.querySelectorAll('#pick .lane')].map(q=>q.scrollLeft);
@@ -676,8 +679,8 @@ function home(){
   const row=(ids,sec)=>`<ul class="mini">${ids.map(i=>`<li>${X[i].n}<span>${sec} Sek.</span></li>`).join('')}</ul>`;
   const [b0,w0]=now(),z0=Z[w0];$('mainT').textContent=s.only?`${s.n}: zehn Dehnungen`:`${s.n}: ${s.p?'vier Übungen':'fünf Übungen'}`;$('mainS').textContent=s.only?'Je 75 Sekunden, bei einseitigen Übungen Seitenwechsel zur Halbzeit.':`${s.p?'Drei':'Zwei'} Runden, je ${z0[1]} Sekunden Arbeit und ${z0[2]} Sekunden Pause.${s.p?` Die erste Übung bleibt vier Wochen dein Maßstab. Die anderen wechseln jede Woche, trainieren aber denselben Bereich.`:''}`;
   const wl=inWeek(monday(Date.now())),pl=week(),nx=pl.find(q=>!doneIn(q,wl));
-  $('plan').innerHTML=pl.map(q=>{const d=doneIn(q,wl);return `<li><button data-i="${S.indexOf(q)}" aria-pressed="${q==s}" class="${d?'ok':''}"><i>${d?'✓':''}</i><span><b>${q.n}</b><small>${q.k}</small></span><em>${d?'Geschafft':q==nx?'Als Nächstes':''}</em></button></li>`}).join('');
-  $('plT').textContent=nx?`${pl.filter(q=>doneIn(q,wl)).length} von ${pl.length} geschafft. Die Reihenfolge kannst du tauschen.`:'Alles geschafft! Am Montag geht es weiter. Bis dahin gilt: erholen, oder unten bei Extra stöbern.';
+  $('plan').innerHTML=pl.map(q=>{const d=doneIn(q,wl),x=wl.filter(l=>l.s==q.id||q.eq.includes(l.s)).length;return `<li><button data-i="${S.indexOf(q)}" aria-pressed="${q==s}" class="${d?'ok':''}"><i>${d?'✓':''}</i><span><b>${q.n}</b><small>${q.k}</small></span><em>${d?(x>1?`${x}× geschafft`:'Geschafft'):q==nx?'Als Nächstes':''}</em></button></li>`}).join('')+(ex2=>ex2.length?`<li class="exl"><b>Extra diese Woche</b><small>${Object.entries(ex2.reduce((o,l)=>{const k=S.find(z=>z.id==l.s)?.n||'Einheit';o[k]=(o[k]||0)+1;return o},{})).map(([k,v])=>v>1?`${v}× ${k}`:k).join(', ')}</small></li>`:'')(wl.filter(l=>!pl.some(q=>q.id==l.s||q.eq.includes(l.s))));
+  $('plT').textContent=nx?`${pl.filter(q=>doneIn(q,wl)).length} von ${pl.length} geschafft. Die Reihenfolge kannst du tauschen.`:`Alles geschafft! ${wl.length>pl.length?`${wl.length} Einheiten, zusammen ${wl.reduce((a,l)=>a+(l.min||0),0)} Minuten. `:''}Mehr ist freiwillig und wird mitgezählt.`;
   $('note').textContent=news.join(' ');
   $('gearS').textContent=`Material: ${PRE.find(q=>Object.keys(q[1]).every(k=>!!q[1][k]==!!st.gear[k]))?.[0]||'eigene Auswahl'}`;
   const ch=p.o?[]:chains(s);$('exs').innerHTML=(p.o||p.m).map((id,i)=>tile(id,!p.o&&!s.p&&cur(ch[i])!=id?'Ersatz':p.o?'':`Stufe ${lv(ch[i])+1}`)).join('')+(p.j?tile(p.j,'Joker in Runde zwei'):'');
@@ -698,16 +701,21 @@ function wav(notes,len){const n=Math.floor(RATE*len),b=new ArrayBuffer(44+n*2),v
   w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,RATE,true);v.setUint32(28,RATE*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
   for(let i=0;i<n;i++){const t=i/RATE;let y=0;for(const [f,s,d,a=.5] of notes){const u=t-s;if(u<0||u>d)continue;const env=Math.min(1,u/.006)*Math.exp(-4.5*u/d);y+=a*env*(Math.sin(6.2832*f*u)+.35*Math.sin(12.5664*f*u)+.12*Math.sin(18.85*f*u))}v.setInt16(44+i*2,Math.max(-1,Math.min(1,y))*32000,true)}
   return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
-const N={whip:[[[392,0,.09,.3],[587,.05,.1,.3]],.2],tick:[[[660,0,.16]],.2],go:[[[784,0,.18],[1175,.14,.6]],.8],half:[[[988,0,.18],[988,.22,.18],[1319,.44,.4]],.9],rest:[[[784,0,.25],[523,.2,.5]],.75],win:[[[523,0,.3],[659,.15,.3],[784,.3,.3],[1047,.45,.9],[1319,.6,.9,.3]],1.6]};
-let quiet=null,run=null,rl=null;
+const N={whip:[[[392,0,.09,.3],[587,.05,.1,.3]],.2],tick:[[[660,0,.16]],.2],go:[[[880,0,.14,.75],[880,.17,.14,.75],[1319,.34,.75,.85]],1.15],half:[[[988,0,.18],[988,.22,.18],[1319,.44,.4]],.9],rest:[[[587,0,.7,.7],[440,0,.7,.45],[587,.42,1,.75],[440,.42,1,.5]],1.5],win:[[[523,0,.3],[659,.15,.3],[784,.3,.3],[1047,.45,.9],[1319,.6,.9,.3]],1.6]};
+let quiet=null,run=null,rl=null,fx=null,out=null,clock=-1,url={};
 function unlock(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
   try{ac??=new (self.AudioContext||self.webkitAudioContext)();if(ac.state!='running')ac.resume()}catch{}
   try{if(!quiet){quiet=new Audio(wav([],1));quiet.loop=true}quiet.play().catch(()=>{})}catch{}
-  if(snd)return;snd={};for(const k in N){const a=new Audio(wav(...N[k]));a.preload='auto';snd[k]=a}}
+  /* Ein einmal per Tipp freigegebenes Element darf auf dem iPhone später auch ohne Tipp spielen */
+  try{if(!fx){fx=new Audio(wav([],.1));fx.play().catch(()=>{})}}catch{}
+  if(snd)return;snd={};for(const k in N){url[k]=wav(...N[k]);const a=new Audio(url[k]);a.preload='auto';snd[k]=a}}
 const hold=()=>{try{quiet?.pause()}catch{}};
 async function play(k){if(!st.snd)return false;try{navigator.vibrate?.(k=='tick'||k=='whip'?30:[120,60,120])}catch{}
   try{if(ac&&ac.state!='running')await Promise.race([ac.resume(),new Promise(z=>setTimeout(z,150))]);
-    if(ac?.state=='running'){for(const [f,s,d,v=.5] of N[k][0])for(const [m,w] of [[1,1],[2,.35]]){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+s+.01;o.frequency.value=f*m;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v*w,t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}return true}}catch{}
+    /* Läuft die Uhr nicht weiter, ist WebAudio trotz „running“ stumm (iPhone nach Sprachausgabe) */
+    const stuck=ac&&ac.currentTime===clock;clock=ac?.currentTime??-1;if(stuck)ac.suspend().then(()=>ac.resume()).catch(()=>{});
+    if(ac?.state=='running'&&!stuck){if(out?.context!=ac){out=ac.createDynamicsCompressor();const g=ac.createGain();g.gain.value=1.5;out.connect(g).connect(ac.destination)}for(const [f,s,d,v=.5] of N[k][0])for(const [m,w] of [[1,1],[2,.35]]){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+s+.01;o.frequency.value=f*m;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v*w,t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.02)}return true}}catch{}
+  try{fx.src=url[k];await fx.play();return true}catch{}
   const a=snd?.[k];try{a.currentTime=0;await a.play();return true}catch{}
   return false}
 addEventListener('pointerdown',()=>{if(ac&&ac.state!='running')ac.resume().catch(()=>{})},true);
@@ -727,11 +735,14 @@ function open(s,at=0,worked=0){
   $('segs').innerHTML=run.p.filter(p=>!p.rest).map(()=>'<i><b></b></i>').join('');
   $('prep').hidden=true;$('player').hidden=false;lockBody(1);wake();phase();$('pause').focus()}
 async function wake(){try{lock=await navigator.wakeLock?.request('screen')}catch{}}
+function flash(t){const f=$('flash');f.textContent=t;f.style.fontSize=t.length>5?'76px':'';f.classList.remove('go1');void f.offsetWidth;f.classList.add('go1')}
+const later=(t,ms)=>{const q=run,at=run.i;setTimeout(()=>{if(run==q&&run.on&&run.i==at)say(t)},ms)};
 function phase(first){const p=run.p[run.i],e=X[p.id];run.left=p.sec;run.half=false;run.tick=-1;
-  $('phase').textContent=p.rest?`Mach dich bereit, ${p.l}`:p.l;$('pName').textContent=e.n;$('pCue').textContent=e.q;$('hint').textContent=p.c?Y[now()[0]][1]:'';$('ring').setAttribute('stroke',p.rest?'#fff':'#e6f03c');
+  $('phase').textContent=p.rest?`${run.i?'Wechsel':'Mach dich bereit'}, gleich: ${p.l}`:p.l;$('pName').textContent=e.n;$('pCue').textContent=e.q;$('hint').textContent=p.c?Y[now()[0]][1]:'';$('ring').setAttribute('stroke',p.rest?'#fff':'#e6f03c');
   const nw=e.g?.find(gear);
-  if(p.rest){if(run.i)play('rest');say(`Als Nächstes: ${e.n}.${nw?` Du brauchst: ${G[nw][0]}.`:''}`)}
-  else{play('go');$('flash').classList.remove('go1');void $('flash').offsetWidth;$('flash').classList.add('go1');if(e.sw)say('Los, erste Seite.')}
+  if(p.rest){const at=run.i,t=`${at?'Wechsel. ':''}Als Nächstes: ${e.n}.${nw?` Du brauchst: ${G[nw][0]}.`:''}`;if(at){hush();play('rest');flash('Wechsel!');later(t,1300)}else say(t)}
+  else{hush();play('go');flash('Los!');later(e.sw?'Los, erste Seite.':'Los!',950)}
+  $('player').classList.toggle('rs',!!p.rest);
   paint()}
 function paint(){const p=run.p[run.i];$('time').textContent=Math.max(0,Math.ceil(run.left));$('pTxt').textContent=run.on?'Pause':'Weiter geht’s';$('pause').setAttribute('aria-label',run.on?'Pause':'Weitermachen');
   $('ring').setAttribute('stroke-dasharray',`${Math.max(0,100*run.left/p.sec)} 100`);
@@ -746,7 +757,7 @@ function finish(){const {s,worked}=run,ch=s.only?[]:chains(s),pm=s.only?[]:parts
   const n=log.length,left=st.goal-inWeek(monday(Date.now())).length;won=M.filter((q,i)=>!had[i]&&q[2]());
   $('dMed').innerHTML=medal(won[0]?won[0][0]:n,true)+`<p style="font-weight:600">${won[0]?`Neue Medaille: ${won.map(q=>q[1]).join(', ')}`:`Einheit Nummer ${n}`}</p>`;
   $('dT').textContent=n==1?'Der Anfang ist gemacht':['Spiel, Satz, Core!','Starke Einheit!','Wieder stabiler!'][n%3];
-  $('dS').textContent=`${min} Minuten ${s.n}. ${left>0?`Noch ${left} bis zum Wochenziel.`:'Dein Wochenziel steht.'}`;
+  $('dS').textContent=`${min} Minuten ${s.n}. ${left>0?`Noch ${left} bis zum Wochenziel.`:left?`${st.goal-left} Einheiten diese Woche, ${-left} mehr als geplant!`:'Dein Wochenziel steht.'}`;
   $('dProg').firstChild.style.width=pct()+'%';$('dR').textContent=R.some(q=>q[1]==n)?`${R.find(q=>q[1]==n)[0]} geschafft! ${nextTxt()}`:nextTxt();
   $('rate').parentNode.hidden=!!s.only;$('rate').dataset.c=ch.join();$('rate').dataset.m=pm.join();rate();$('done').hidden=false;lockBody(1);
   if(!calm)for(let i=0;i<46;i++){const q=document.createElement('i');q.className='cf';q.style.cssText=`left:${Math.random()*100}%;background:${['#e6f03c','#d5663e','#fff','#3fb0bd'][i%4]};--x:${Math.random()*160-80}px;animation-delay:${Math.random()*1.2}s`;q.onanimationend=()=>q.remove();$('done').append(q)}
@@ -786,7 +797,7 @@ function sheet(){const g=rl.G2;rl=null;let k=0;for(const x of ['rP','rL','rSkip'
   $('sum').querySelectorAll('[data-r]').forEach(v=>draw(v,v.dataset.r,1,true));play('go');$('rGo').focus({preventScroll:true})}
 const reelOff=()=>{rl=null;$('reel').hidden=true;hush()};
 $('rSkip').onclick=()=>sheet();$('rRe').onclick=reel;$('rBack').onclick=()=>{reelOff();prep()};$('rGo').onclick=()=>{reelOff();unlock();open(S[sel.i])};
-$('test').onclick=async()=>{unlock();const on=await play('go');setTimeout(()=>say('So klinge ich im Training.'),900);$('testT').textContent=!st.snd&&!st.voice?'Beide Töne sind ausgeschaltet.':on||!st.snd?'Nichts gehört? Mach die Medienlautstärke lauter und schalte den Stummschalter aus.':'Dein Gerät hat den Ton blockiert. Tippe noch einmal auf Ton testen.'};
+$('test').onclick=async()=>{unlock();const on=await play('go');setTimeout(()=>play('rest'),1500);setTimeout(()=>say('Erst der Start, dann der Wechsel. So klinge ich im Training.'),3100);$('testT').textContent=!st.snd&&!st.voice?'Beide Töne sind ausgeschaltet.':on||!st.snd?'Nichts gehört? Mach die Medienlautstärke lauter und schalte den Stummschalter aus.':'Dein Gerät hat den Ton blockiert. Tippe noch einmal auf Ton testen.'};
 $('tS').onclick=()=>{st.snd=!st.snd;saveSt();sndT()};$('tV').onclick=()=>{st.voice=!st.voice;if(!st.voice)hush();saveSt();sndT()};
 $('snd').onclick=()=>{const v=!(st.snd||st.voice);st.snd=st.voice=v;if(!v)hush();saveSt();sndT()};
 $('mvC').onclick=async()=>{const t=JSON.stringify({core:1,st,log,tests,sport});try{await navigator.clipboard.writeText(t);$('mvM').textContent='Kopiert. Jetzt in der anderen Version auf „Stand einfügen“ tippen.'}catch{$('mvB').hidden=false;$('mvT').value=t;$('mvT').select();$('mvM').textContent='Bitte den markierten Text selbst kopieren.'}};
@@ -822,7 +833,7 @@ function frame(n){
     if(run.on){const dt=Math.min(1,(n-run.last)/1000);if(dt>0){run.left-=dt;run.worked+=dt}
       const s=Math.ceil(run.left);
       if(s!=run.tick){run.tick=s;if(s<=3&&s>0)play('tick');
-        if(!p.rest&&!run.half&&run.left<=p.sec/2){run.half=true;if(X[p.id].sw){play('half');say('Seite wechseln!');$('phase').textContent=p.l+', andere Seite'}else if(p.c)say(cheer[(run.i>>1)%cheer.length])}
+        if(!p.rest&&!run.half&&run.left<=p.sec/2){run.half=true;if(X[p.id].sw){hush();play('half');flash('Seite!');later('Seite wechseln!',900);$('phase').textContent=p.l+', andere Seite'}else if(p.c)say(cheer[(run.i>>1)%cheer.length])}
       }
       if(run.left<=0)move();else paint()}
     if(run){run.last=n;draw($('pFig'),run.p[run.i].id,wave(n))}
