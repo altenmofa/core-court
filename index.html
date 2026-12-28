@@ -30,7 +30,7 @@ svg.fig{display:block;width:100%;height:auto}.ico{width:34px;height:34px;flex:no
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style>/* Abstand zur iPhone-Statusleiste, dazu ein deckender Streifen, damit beim Scrollen nichts unter der Uhr verschwimmt */html #hero,html #rTop{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0d4a57;z-index:8}html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 16px);background:#0d4a57}</style>
+<style>/* Abstand zur iPhone-Statusleiste, dazu ein deckender Streifen, damit beim Scrollen nichts unter der Uhr verschwimmt */html #hero,html #rTop,html #uTop{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0d4a57;z-index:8}html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 16px);background:#0d4a57}</style>
 </head>
 <body>
 <style>
@@ -90,7 +90,7 @@ svg.fig{display:block;width:100%;height:auto}.ico{width:34px;height:34px;flex:no
 <section class="band"><div class="in">
   <h2>Such dir deine Viertelstunde aus</h2>
   <div class="pick" id="pick"></div>
-  <div class="cols"><div><h3 id="mainT"></h3><p class="sub" style="margin-bottom:12px" id="mainS"></p><div id="exs"></div></div><div id="side"></div></div>
+  <h3 id="mainT"></h3><p class="sub" id="mainS"></p><div class="tiles" id="exs"></div><details class="more"><summary>Aufwärmen und Stretching ansehen</summary><div id="side"></div></details>
 </div></section>
 
 <style>
@@ -103,11 +103,6 @@ svg.fig{display:block;width:100%;height:auto}.ico{width:34px;height:34px;flex:no
 .lad p{font-size:15px;color:var(--soft)}
 #tips .cols{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:18px}#tips p{margin-top:6px}
 </style>
-<section class="band" id="tips"><div class="in"><h2>So holst du am meisten raus</h2><div class="cols">
-  <div><h3>Wochenziel</h3><p>Drei bis vier Einheiten reichen. Leg sie auf freie Tage oder hinter das Studio, nicht davor: Ein müder Core stört beim schweren Heben.</p><div class="pre" id="goal"></div></div>
-  <div><h3>Material prüfen</h3><p>Schau das Band vor jedem Training auf Risse an und zieh es nie Richtung Gesicht. Die Stange muss fest sitzen. Häng dich mit dem Rücken zur Wand und angewinkelten Knien daran.</p></div>
-  <div><h3>Sauber vor lang</h3><p>Bei Übungen auf dem Rücken bleibt der untere Rücken am Boden. Hebt er ab, zieh die Knie näher ran. Bei stechendem Schmerz brichst du ab.</p></div>
-</div></div></section>
 </main>
 </div>
 <style>
@@ -135,10 +130,9 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 <section class="band"><div class="in"><h2>Dein Trainingsjahr</h2><p class="sub">13 Blöcke zu vier Wochen: Einstieg, Aufbau, Spitze, dann eine leichte Woche mit Core-Test. Machst du Urlaub oder bist krank, wartet der Plan auf dich.</p><div class="yr" id="yr"></div></div></section>
 <section class="band"><div class="in two">
 <div><h2>Core-Test</h2><p class="sub">So siehst du schwarz auf weiß, dass dein Core stabiler wird. Miss alle vier Wochen, wie lange du sauber hältst.</p><div id="tests"></div></div>
-<div><h2>Deine letzten Wochen</h2><p class="sub" id="wkT"></p><div class="wk" id="wk"></div><h3 style="margin-top:30px">Anderer Sport in den letzten 30 Tagen</h3><div class="cnt" id="cnt"></div></div>
+<div><h2>Deine letzten Wochen</h2><div class="pre" id="goal"></div><p class="sub" id="wkT"></p><div class="wk" id="wk"></div><h3 style="margin-top:30px">Anderer Sport in den letzten 30 Tagen</h3><div class="cnt" id="cnt"></div></div>
 </div></section>
 <section class="band" id="med"><div class="in"><h2>Deine Medaillen</h2><div class="med" id="medals"></div></div></section>
-<section class="band" id="lad"><div class="in"><h2>Deine Leiter zu den Calisthenics-Skills</h2><p class="sub">Jede Übung hat fünf Stufen. Schaffst du beide Runden sauber, geh eine Stufe hoch. Für Stufe 4 und 5 darfst du dir Monate Zeit lassen.</p><div class="lad" id="ladder"></div></div></section>
 <section class="band"><div class="in"><h2>Tagebuch</h2><ul class="his" id="his"></ul></div></section>
 <section class="band" style="padding-top:0"><div class="in"><h2>Fortschritt mitnehmen</h2><p class="sub">Kopiere deinen Stand und füge ihn auf einem anderen Gerät oder in deiner eigenen Version ein. Vorhandene Einträge bleiben erhalten.</p><div class="pre"><button id="mvC">Stand kopieren</button><button id="mvP">Stand einfügen</button></div><div id="mvB" hidden><textarea id="mvT" aria-label="Kopierter Stand" rows="4" style="width:100%;margin-top:12px;font:16px/1.4 monospace;background:var(--tint);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px"></textarea><button id="mvO" class="go" style="margin-top:8px">Übernehmen</button></div><p id="mvM" aria-live="polite" style="margin-top:10px"></p></div></section>
 <section class="band" style="padding-top:0"><div class="in"><h2>Geräte abgleichen</h2><p class="sub" id="fbT">Dein Stand liegt auf diesem Gerät.</p>
@@ -146,7 +140,34 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 <div class="pre"><button id="fbO" hidden>Abmelden</button></div></div></section>
 <style>#fbF[hidden]{display:none!important}#fbF input{display:block;width:100%;min-height:48px;margin-top:4px;padding:0 12px;font:16px Barlow,sans-serif;color:var(--ink);background:var(--tint);border:1px solid var(--line);border-radius:12px}</style>
 </div>
-<nav id="nav" aria-label="Bereiche"><button data-v="training"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M2 13h22M6 7v12M20 7v12"/></svg>Training</button><button data-v="reise"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 22h13a4 4 0 0 0 0-9H9a4 4 0 0 1 0-9h11"/><circle cx="21" cy="4" r="2" fill="currentColor"/></svg>Reise</button></nav>
+<style>
+#nav{grid-template-columns:repeat(3,1fr)!important}#nav button{font-size:16px;gap:8px;padding:0 4px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.tile{background:var(--tint);padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column;border:3px solid transparent}.tile svg{aspect-ratio:216/132;width:100%}
+.tile span{padding:9px 12px 12px;font-size:15px;line-height:1.25;hyphens:auto}.tile small{display:block;font-weight:400;font-size:14px;color:var(--soft);margin-top:3px}
+.tile.me{border-color:var(--clay)}.tile.me small{color:var(--clay);font-weight:600}:root[data-theme=dark] .tile.me small{color:#ff9d7c}
+.more{margin-top:20px}.more summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center;gap:10px}.more summary::before{content:"+";font:700 24px/1 "Barlow Condensed",sans-serif;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--tint)}.more[open] summary::before{content:"–"}.more h3{margin-top:18px}
+#uTop{background:var(--wall);color:#fff;padding-block:26px 30px}#uTop h1{font-size:clamp(44px,9vw,64px)}#uTop .pre button{background:#ffffff1f}#uTop .pre [aria-pressed=true]{background:var(--ball);color:#0b2c35}
+#way{list-style:none;padding:0;margin:20px 0 0;max-width:560px}#way li{position:relative;padding-left:44px}
+#way li::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:4px;background:#ffffff33}#way li:first-child::before{top:50%}#way li:last-child::before{bottom:50%}
+#way i{position:absolute;left:3px;top:50%;margin-top:-13px;width:26px;height:26px;border-radius:50%;background:#46707a;display:grid;place-items:center;font:600 14px Barlow,sans-serif;color:#fff}
+#way .ok i{background:#fff;color:#0b2c35}#way .me i{background:var(--ball);color:#0b2c35}
+#way button{width:100%;text-align:left;padding:14px 14px;font-size:17px;border-radius:12px}#way .me button{background:#ffffff1f}#way small{display:block;font-weight:400;font-size:14px;opacity:.85;margin-top:2px}
+.lane{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px calc(-1*max(5vw,16px)) 0;padding:0 max(5vw,16px) 6px;scroll-padding-inline:max(5vw,16px);scrollbar-width:none}.lane::-webkit-scrollbar{display:none}.lane .tile{flex:0 0 152px;scroll-snap-align:start}.grp{margin-top:30px}.grp p{color:var(--soft);font-size:15px;margin-top:3px}
+#ex>.pic{z-index:0;flex:1 1 220px;min-height:180px;display:grid;place-items:center}#ex .pic svg{width:100%;height:100%;overflow:visible}#ex h2{font-size:clamp(34px,9vw,46px);margin-top:12px}#ex .need{margin-top:14px}
+#lvs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px}#lvs button{background:var(--deep);min-height:52px;font-size:18px;padding:0}#lvs .me{outline:3px solid var(--ball);outline-offset:-3px}#lvs [aria-pressed=true]{background:#fff;color:#0b2c35}
+#exS{margin-top:14px}#exS:disabled{opacity:1;background:#ffffff26;color:#fff;box-shadow:none}
+</style>
+<div id="vU" hidden>
+<section class="band" id="uTop"><div class="in"><h1>Übungen</h1><p style="margin-top:8px">Welchen Skill willst du schaffen?</p><div class="pre" id="sk"></div><ol id="way"></ol><button class="go" id="skGo" style="margin-top:18px"></button></div></section>
+<section class="band"><div class="in"><h2>Alle Übungen</h2><div class="pre" id="fl"></div><div id="lib"></div></div></section>
+<section class="band" style="background:var(--tint)"><div class="in two">
+<div><h3>Sauber vor lang</h3><p style="margin-top:6px">Bei Übungen auf dem Rücken bleibt der untere Rücken am Boden. Hebt er ab, zieh die Knie näher ran. Bei stechendem Schmerz brichst du ab.</p></div>
+<div><h3>Material prüfen</h3><p style="margin-top:6px">Schau das Band vor jedem Training auf Risse an und zieh es nie Richtung Gesicht. Die Stange muss fest sitzen. Häng dich mit dem Rücken zur Wand und angewinkelten Knien daran.</p></div></div></section>
+</div>
+<div class="over" id="ex" role="dialog" aria-label="Übung" hidden><div class="row"><button id="exX">Schließen</button></div><div class="pic"><svg class="fig" id="exF" aria-hidden="true"></svg></div>
+<div><h2 id="exN"></h2><p id="exQ" style="margin-top:8px;font-size:17px"></p><div class="need" id="exG"></div><div id="exL"><p id="exC" style="margin-top:18px;font-weight:600"></p><div id="lvs"></div><button class="go" id="exS" style="width:100%"></button></div></div></div>
+<nav id="nav" aria-label="Bereiche"><button data-v="training"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M2 13h22M6 7v12M20 7v12"/></svg>Training</button><button data-v="uebungen"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h8v8H3zM15 3h8v8h-8zM3 15h8v8H3zM15 15h8v8h-8z"/></svg>Übungen</button><button data-v="reise"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 22h13a4 4 0 0 0 0-9H9a4 4 0 0 1 0-9h11"/><circle cx="21" cy="4" r="2" fill="currentColor"/></svg>Reise</button></nav>
 <style>#tm{justify-content:flex-start;text-align:center}#tm svg{overflow:visible}#tm>.pic{z-index:0;margin-top:30px}#tT{font-size:120px;line-height:1}</style>
 <div class="over" id="tm" role="dialog" aria-label="Core-Test" hidden><div class="row"><button id="tX">Abbrechen</button></div><div class="pic"><svg class="fig" id="tFig" aria-hidden="true"></svg></div><div><h2 id="tN"></h2><p id="tQ" style="margin-top:6px"></p><div class="num" id="tT" aria-live="off">0</div><p id="tI" aria-live="polite" style="min-height:3em"></p></div><button class="go" id="tGo"></button></div>
 
@@ -491,8 +512,25 @@ function trip(){
   const all2=[...log,...sport].sort((a,b)=>b.d-a.d).slice(0,40);
   $('his').innerHTML=all2.length?all2.map(l=>`<li><b>${l.a?A.find(q=>q[0]==l.a)[1]:S.find(z=>z.id==l.s)?.n||''}</b><span>${dat(l.d,{weekday:'short',day:'numeric',month:'short'})}${l.a?'':`, ${l.min} Min.`}</span><button data-x="${l.id}">Löschen</button></li>`).join(''):'<li><span>Nach deiner ersten Einheit steht hier der erste Eintrag.</span></li>';
 }
-const RT=()=>location.hash=='#reise';
-function view(top){const v=RT();$('vT').hidden=v;$('vR').hidden=!v;[...$('nav').children].forEach(b=>b.dataset.v==(v?'reise':'training')?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(top)scrollTo(0,0)}
+/* Übungen: Skills als Weg über die fünf Stufen, darunter die ganze Sammlung */
+const SK=[['L-Sit','lsit',3],['Froschstand','push',2],['Tuck Planche','push',4],['V-Up','hollow',4],['Toes to Bar','bar',3],['Pike auf dem Ball','ball',2]];
+const F=[['Bauch',['hollow','plank','lsit','ball','bar','ring','mini'],['tuckup','legdown','climb','shtap','bandbike','hollowpull']],['Seite und Rotation',['side','wipe','chop'],['russ']],['Rücken und Hüfte',['back','glute'],['bridge1','bandrow']],['Stützen',['push','plank'],['shtap','climb']],['Dehnen und Aufwärmen',[],['tilt','cat','ballsit','circ','dog','cobra','child','hip','fold','sideball','sidebend','chest','puppy','twist']]];
+let fi=0,ex=null,exB='';
+const tile=(id,sub='',me)=>`<button class="tile${me?' me':''}" data-ex="${id}"><svg class="fig" data-f="${id}" aria-hidden="true"></svg><span>${X[id].n}${sub?`<small>${sub}</small>`:''}</span></button>`;
+function lib(){const k=SK[Math.min(SK.length-1,Math.max(0,st.skill|0))],[n,c,z]=k,l=lv(c);
+  $('sk').innerHTML=SK.map((q,i)=>`<button data-sk="${i}" aria-pressed="${q==k}">${q[0]}</button>`).join('');
+  $('way').innerHTML=C[c][2].slice(0,z+1).map((id,i)=>`<li class="${i<l?'ok':i==l?'me':''}"><i>${i<l?'✓':i+1}</i><button data-ex="${id}">${X[id].n}<small>${i<l?'Geschafft':i==l?(i==z?'Dein Ziel, hier übst du gerade':'Hier bist du gerade'):i==z?'Dein Ziel':'Kommt später'}</small></button></li>`).join('');
+  const f=S.filter(q=>q.m?.includes(c)),t=f.find(q=>q.id=='skill')||f[0];$('skGo').dataset.go=S.indexOf(t);$('skGo').textContent=`Dafür trainieren: ${t.n}`;
+  $('fl').innerHTML=F.map((q,i)=>`<button data-fl="${i}" aria-pressed="${i==fi}">${q[0]}</button>`).join('');
+  const [,cs,more]=F[fi];
+  $('lib').innerHTML=cs.map(c=>`<div class="grp"><h3>${C[c][0]}</h3><p>${C[c][1]}</p><div class="lane">${C[c][2].map((id,i)=>tile(id,i==lv(c)?'Deine Stufe '+(i+1):'Stufe '+(i+1),i==lv(c))).join('')}</div></div>`).join('')+`<div class="grp">${cs.length?'<h3>Weitere Übungen</h3><p>Springen ein, wenn Material fehlt.</p>':''}<div class="${cs.length?'lane':'tiles'}">${more.map(id=>tile(id)).join('')}</div></div>`;
+  $('lib').querySelectorAll('[data-f]').forEach(v=>draw(v,v.dataset.f,1));$('lib').querySelectorAll('.lane').forEach(q=>{const m=q.querySelector('.me');if(m)q.scrollLeft=m.offsetLeft-q.offsetLeft-20})}
+function show(id){const e=X[id],c=Object.keys(C).find(c=>C[c][2].includes(id)),first=!ex;ex=id;$('exN').textContent=e.n;$('exQ').textContent=e.q;
+  const g=['mat',...(e.g?(e.any?[e.g.find(gear)||e.g[0]]:e.g):[]),...(e.opt?[e.opt]:[])];$('exG').innerHTML=g.map(q=>`<span>${ico(q)}${G[q][0]}${q==e.opt?', wenn du magst':''}</span>`).join('');
+  $('exL').hidden=!c;if(c){const i=C[c][2].indexOf(id);$('exC').textContent=`${C[c][0]}, Stufe ${i+1} von 5`;$('lvs').innerHTML=C[c][2].map((x,j)=>`<button data-ex="${x}" aria-pressed="${j==i}" class="${j==lv(c)?'me':''}" aria-label="Stufe ${j+1}, ${X[x].n}">${j+1}</button>`).join('');$('exS').disabled=i==lv(c);$('exS').textContent=i==lv(c)?'Das ist deine Stufe':`Stufe ${i+1} zu meiner machen`}
+  if(first){$('ex').hidden=false;$('ex').scrollTop=0;lockBody(1);$('exX').focus({preventScroll:true})}}
+const RT=()=>location.hash=='#reise',UT=()=>location.hash=='#uebungen';
+function view(top){const v=RT()?'reise':UT()?'uebungen':'training';$('vT').hidden=v!='training';$('vR').hidden=v!='reise';$('vU').hidden=v!='uebungen';if(UT())lib();[...$('nav').children].forEach(b=>b.dataset.v==v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(top)scrollTo(0,0)}
 addEventListener('hashchange',()=>view(1));
 function home(){
   const s=S[sel.i],p=parts(s),m=monday(Date.now()),w=inWeek(m),n=streak(),td=(new Date().getDay()+6)%7;
@@ -505,12 +543,11 @@ function home(){
   $('pick').innerHTML=S.map((x,i)=>`<button data-i="${i}" aria-pressed="${i==sel.i}"><svg class="fig" data-f="${x.h}" aria-hidden="true"></svg><div><b>${x.n}</b><small>${x.k}<br>${needs(x).map(g=>G[g][0]).join(', ')}</small></div></button>`).join('');
   const row=(ids,sec)=>`<ul class="mini">${ids.map(i=>`<li>${X[i].n}<span>${sec} Sek.</span></li>`).join('')}</ul>`;
   $('mainT').textContent=s.only?'Zehn Dehnungen':'Hauptteil';$('mainS').textContent=s.only?'Je 75 Sekunden, bei einseitigen Übungen Seitenwechsel zur Halbzeit.':`Zwei Runden, je ${Z[now()[1]][1]} Sekunden Arbeit und ${Z[now()[1]][2]} Sekunden Pause.`;
-  $('exs').innerHTML=(p.o||p.m).map((id,i)=>{const c=!p.o&&s.m[i],r=c&&cur(c)!=id;return `<div class="ex"><svg class="fig" data-f="${id}" aria-hidden="true"></svg><h3>${X[id].n}</h3><p>${X[id].q}${r?` <b>Ersatz für ${X[cur(c)].n}.</b>`:''}</p>${c?stepper(c):''}</div>`}).join('');
-  $('side').innerHTML=s.only?'<h3>So dehnst du richtig</h3><p style="margin-top:6px">Geh bis zu einem deutlichen, angenehmen Ziehen und atme lang aus. Mit jedem Ausatmen darf es ein kleines Stück weiter gehen.</p>':`<h3>Aufwärmen</h3>${row(p.w,30)}<h3>Stretching zum Schluss</h3>${row(p.s,40)}`;
-  document.querySelectorAll('[data-f]').forEach(v=>draw(v,v.dataset.f,1,!v.closest('.pick')));
+  $('exs').innerHTML=(p.o||p.m).map((id,i)=>tile(id,!p.o&&cur(s.m[i])!=id?'Ersatz':p.o?'':`Stufe ${lv(s.m[i])+1}`)).join('');
+  document.querySelector('.more').hidden=!!s.only;$('side').innerHTML=s.only?'':`<h3>Aufwärmen, je 30 Sekunden</h3><div class="tiles">${p.w.map(x=>tile(x)).join('')}</div><h3>Stretching, je 40 Sekunden</h3><div class="tiles">${p.s.map(x=>tile(x)).join('')}</div>`;
+  $('vT').querySelectorAll('[data-f]').forEach(v=>draw(v,v.dataset.f,1));
   $('medals').innerHTML=M.map(q=>{const on=q[2]();return `<div class="${on?'':'no'}">${medal(q[0],on)}${q[1]}</div>`}).join('');
-  $('ladder').innerHTML=Object.keys(C).map(c=>`<div><h3>${C[c][0]}</h3><div class="bars">${[0,1,2,3,4].map(i=>`<i class="${i<=lv(c)?'on':''}"></i>`).join('')}</div><p>${C[c][1]}. Jetzt: ${X[cur(c)].n}${lv(c)<4?`, danach: ${X[C[c][2][lv(c)+1]].n}`:''}.</p></div>`).join('');
-  sportUi();trip();
+  sportUi();trip();if(UT())lib();
   $('goal').innerHTML=[2,3,4,5].map(g=>`<button data-g="${g}" aria-pressed="${g==st.goal}" aria-label="${g} Einheiten pro Woche">${g}×</button>`).join('');
 }
 /* Ablauf: jeder Block hat eine kurze Vorbereitung und die Arbeitszeit */
@@ -578,7 +615,11 @@ function finish(){const {s,worked}=run,min=Math.round(worked/60);shut();lastId='
   if(!calm)for(let i=0;i<46;i++){const q=document.createElement('i');q.className='cf';q.style.cssText=`left:${Math.random()*100}%;background:${['#e6f03c','#d5663e','#fff','#3fb0bd'][i%4]};--x:${Math.random()*160-80}px;animation-delay:${Math.random()*1.2}s`;q.onanimationend=()=>q.remove();$('done').append(q)}
   sel.i=nextI();sel.touched=false;play('win');setTimeout(()=>say('Geschafft. Stark gemacht!'),1300);home();$('done').scrollTop=0;$('close').focus({preventScroll:true})}
 function rate(){const s=S.find(x=>x.id==$('rate').dataset.s);if(!s||s.only){$('rate').innerHTML='';return}$('rate').innerHTML=s.m.map((c,i)=>`<div class="ex"><h3>${X[parts(s).m[i]].n}</h3>${stepper(c)}</div>`).join('')}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const {i,c,d,g,k,p,v,t,x,a}=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const {i,c,d,g,k,p,v,t,x,a,ex:xe,sk,fl,go:gg}=b.dataset;
+  if(xe){const inn=b.closest('#lvs');exB=inn?exB:b.dataset.ex;show(xe);if(inn)$('lvs').querySelector(`[data-ex=${xe}]`).focus()}
+  if(sk){st.skill=+sk;saveSt();lib();$('sk').children[sk].focus()}
+  if(fl){fi=+fl;lib();$('fl').children[fl].focus({preventScroll:true})}
+  if(gg){sel.i=+gg;sel.touched=true;home();try{location.hash='training'}catch{}}
   if(a){const id=spId(a);if(sport.some(l=>l.id==id))drop(id);else{sport.push({id,d:+dayAt(),a});sport.sort((p,q)=>p.d-q.d);pend.push(id);keep();flush();home()}$('sport').querySelector(`[data-a=${a}]`).focus()}
   if(v){try{location.hash=v}catch{}}
   if(t)test(t);
@@ -616,6 +657,8 @@ $('mvO').onclick=()=>{try{const o=JSON.parse($('mvT').value);if(o.core!=1)throw 
   log=add(log,ok(o.log,x=>S.some(z=>z.id==x.s)).map(x=>({id:x.id,d:+x.d,s:x.s,min:+x.min||0})));tests=add(tests,ok(o.tests,x=>T.some(z=>z.k==x.k)).map(x=>({id:x.id,d:+x.d,k:x.k,sec:+x.sec||0})));sport=add(sport,ok(o.sport,x=>A.some(z=>z[0]==x.a)).map(x=>({id:x.id,d:+x.d,a:x.a})));
   if(o.st&&n0==0){const v=o.st;take({goal:[2,3,4,5].includes(v.goal)?v.goal:3,lv:Object.fromEntries(Object.keys(C).map(c=>[c,v.lv?.[c]|0])),ld:v.ld||{},gear:Object.fromEntries(Object.keys(G).map(g=>[g,v.gear?.[g]?1:0]))});saveSt()}
   keep();flush();if(!sel.touched)sel.i=nextI();home();$('mvB').hidden=true;$('mvM').textContent=`Übernommen: ${log.length+sport.length+tests.length-n0} neue Einträge.`}catch{$('mvM').textContent='Das ist kein kopierter Stand aus Core Court.'}};
+$('exX').onclick=()=>{ex=null;$('ex').hidden=true;lockBody(0);[...document.querySelectorAll(`[data-ex="${exB}"]`)].find(q=>q.offsetWidth)?.focus({preventScroll:true})};
+$('exS').onclick=()=>{const c=Object.keys(C).find(c=>C[c][2].includes(ex));st.lv={...st.lv,[c]:C[c][2].indexOf(ex)};st.ld={...st.ld,[c]:Date.now()};saveSt();home();show(ex)};
 $('pause').onclick=()=>toggle();$('more').onclick=()=>{all=true;trip()};
 const ask=()=>{toggle(false);$('askT').textContent=run.worked<300?'Ab fünf Minuten zählt die Einheit für dein Wochenziel.':`Du hast schon ${Math.round(run.worked/60)} Minuten, die Einheit zählt.`;$('ask').hidden=false;$('stay').focus()};
 $('quit').onclick=ask;$('stay').onclick=()=>{$('ask').hidden=true;toggle(true);$('pause').focus()};$('leave').onclick=finish;
@@ -623,7 +666,7 @@ $('close').onclick=()=>{$('done').hidden=true;document.querySelectorAll('.cf').f
 $('toR').onclick=()=>{$('close').click();location.hash='reise'};
 $('undo').onclick=async()=>{const id=lastId;log=log.filter(l=>l.id!=id);pend=pend.filter(x=>x!=id);keep();sel.i=nextI();$('close').click();try{if(db&&id)await db.doc(base+'/'+id).delete()}catch{}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){toggle(false);if(rl)sheet();if(tm?.s=='run')tStop();else if(tm?.s=='pre')tEnd()}else if(run)wake()});
-document.addEventListener('keydown',e=>{if(e.key!='Escape')return;if(run&&$('ask').hidden)ask();else if(!$('reel').hidden)$('rBack').click();else if(!$('prep').hidden)$('pBack').click()});
+document.addEventListener('keydown',e=>{if(e.key!='Escape')return;if(ex)return $('exX').click();if(run&&$('ask').hidden)ask();else if(!$('reel').hidden)$('rBack').click();else if(!$('prep').hidden)$('pBack').click()});
 /* Core-Test: fünf Sekunden Vorlauf, dann läuft die Uhr hoch */
 let tm=null;const tEnd=()=>{tm=null;$('tm').hidden=true;lockBody(0);hush()};
 function test(k){const q=T.find(z=>z.k==k);unlock();tm={q,s:'idle',sec:0};$('tN').textContent=q.n;$('tQ').textContent=X[q.id].q.replace(' Senken und wieder heben.','')+(k=='side'?' Miss immer dieselbe Seite.':'');$('tT').textContent='0';$('tI').textContent='Nach dem Start hast du fünf Sekunden, um in Position zu gehen.';$('tGo').textContent='Test starten';$('tm').hidden=false;lockBody(1);$('tGo').focus({preventScroll:true})}
@@ -643,7 +686,7 @@ function frame(n){
       }
       if(run.left<=0)move();else paint()}
     if(run){run.last=n;draw($('pFig'),run.p[run.i].id,wave(n))}
-  }else if(rl)reelTick(n);else if(tm)tick(n);else if(!RT()&&$('done').hidden&&$('prep').hidden&&$('reel').hidden&&scrollY<innerHeight)draw($('heroFig'),S[sel.i].h,wave(n));
+  }else if(rl)reelTick(n);else if(ex)draw($('exF'),ex,wave(n));else if(tm)tick(n);else if(!RT()&&!UT()&&$('done').hidden&&$('prep').hidden&&$('reel').hidden&&scrollY<innerHeight)draw($('heroFig'),S[sel.i].h,wave(n));
   requestAnimationFrame(frame)}
 sndT();home();view();requestAnimationFrame(frame);
 const hot=self.claude?.hot;hot?.snapshot?.(()=>run?{s:run.s.id,i:run.i,w:run.worked}:{});
