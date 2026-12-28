@@ -680,7 +680,7 @@ function home(){
   $('plT').textContent=nx?`${pl.filter(q=>doneIn(q,wl)).length} von ${pl.length} geschafft. Die Reihenfolge kannst du tauschen.`:'Alles geschafft! Am Montag geht es weiter. Bis dahin gilt: erholen, oder unten bei Extra stöbern.';
   $('note').textContent=news.join(' ');
   $('gearS').textContent=`Material: ${PRE.find(q=>Object.keys(q[1]).every(k=>!!q[1][k]==!!st.gear[k]))?.[0]||'eigene Auswahl'}`;
-  const ch=p.o?[]:chains(s);$('exs').innerHTML=(p.o||p.m).map((id,i)=>tile(id,!p.o&&cur(ch[i])!=id?'Ersatz':p.o?'':`Stufe ${lv(ch[i])+1}`)).join('')+(p.j?tile(p.j,'Joker in Runde zwei'):'');
+  const ch=p.o?[]:chains(s);$('exs').innerHTML=(p.o||p.m).map((id,i)=>tile(id,!p.o&&!s.p&&cur(ch[i])!=id?'Ersatz':p.o?'':`Stufe ${lv(ch[i])+1}`)).join('')+(p.j?tile(p.j,'Joker in Runde zwei'):'');
   $('side').parentNode.hidden=!!s.only;$('side').innerHTML=s.only?'':`<h3>Aufwärmen, je 30 Sekunden</h3><div class="tiles">${p.w.map(x=>tile(x)).join('')}</div><h3>Stretching, je 40 Sekunden</h3><div class="tiles">${p.s.map(x=>tile(x)).join('')}</div>`;
   $('vT').querySelectorAll('[data-f]').forEach(v=>draw(v,v.dataset.f,1));
   $('medals').innerHTML=M.map(q=>{const on=q[2]();return `<div class="${on?'':'no'}">${medal(q[0],on)}${q[1]}</div>`}).join('');
